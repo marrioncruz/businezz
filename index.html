@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-<style>
 :root{color-scheme:light dark;
 --bg:light-dark(#F4EEDF,#12142A);--ink:light-dark(#1C1A17,#F1E9D8);--panel:light-dark(#D4E0BA,#2A3326);
 --sun:#FFD84C;--link:light-dark(#2340C8,#8C9BFF);--onlink:light-dark(#fff,#12142A);--path:light-dark(#D93A22,#FF6A4D);
@@ -89,7 +88,7 @@ label.row{display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%
 .btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
 footer{border-top:2px solid var(--ink);padding:18px 0 30px;font-size:14px}
 .bk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 0}.bk .btn{cursor:pointer;font-size:14px}
-#runway .pick button[aria-pressed=true]{background:var(--sun);color:#1C1A17;border-color:#1C1A17;transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.path{stroke-dashoffset:0}}
 /* busineZz */
 a.edit{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 .pickbiz{display:flex;align-items:center;gap:8px}
