@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>busineZz · 2027</title>
+<meta name="description" content="busineZz: onboard a business from first idea to open books. Part of the Z suite by Studio Constellation.">
+<meta name="apple-mobile-web-app-title" content="busineZz">
+<meta name="theme-color" content="#F4EEDF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='2' width='32' height='32' rx='9' fill='%23F4EEDF' stroke='%231C1A17' stroke-width='1.5' stroke-dasharray='3 3'/%3E%3Crect x='9' y='9' width='18' height='18' rx='5' fill='%23FFD84C' stroke='%231C1A17' stroke-width='1.5'/%3E%3Cpath d='M13.5 13.5h9l-9 9h9' fill='none' stroke='%231C1A17' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EEDF,#12142A);--ink:light-dark(#1C1A17,#F1E9D8);--panel:light-dark(#D4E0BA,#2A3326);
+--sun:#FFD84C;--link:light-dark(#2340C8,#8C9BFF);--onlink:light-dark(#fff,#12142A);--path:light-dark(#D93A22,#FF6A4D);
+--soft:light-dark(#ebe3cf,#1b1e38);--line:light-dark(#cfc6b0,#3a3f63);--muted:light-dark(#5b5549,#b9b2a3);
+--car:light-dark(#2340C8,#8C9BFF);--mny:#FFD84C;--hom:light-dark(#9fb57a,#9fb57a);--hlt:light-dark(#D93A22,#FF6A4D);--com:#8C9BFF;--fth:light-dark(#1C1A17,#F1E9D8);--cre:#FF6A4D;--skl:light-dark(#6f7f52,#c7d6a6);
+--body:"Instrument Sans","General Sans",system-ui,sans-serif;--label:"Space Mono",ui-monospace,monospace;--disp:"Grenze Gotisch",serif;
+--pop:cubic-bezier(.3,1.4,.5,1);--rise:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--link)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none}
+.brand b{font-family:var(--disp);font-size:28px;line-height:1}
+.brand span{font-family:var(--label);font-size:13px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.edit{border:2px solid var(--ink);background:none;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+body.editing .edit{background:var(--sun);color:#1C1A17;border-color:#1C1A17}
+.save{font-family:var(--label);font-size:13px;color:var(--muted)}
+main{padding:24px 0 60px}
+section[data-v]{display:none}section[data-v].on{display:block}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.lede{max-width:68ch;margin:0 0 20px;font-size:17px}
+.mono{font-family:var(--label);font-size:13px}
+.muted{color:var(--muted)}
+/* front */
+.front{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}}
+.wheel{position:relative}
+.wheel svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.wheel text{fill:var(--ink)}
+.mlab{cursor:pointer}
+.mlab:hover text,.mlab.sel text{fill:var(--link);font-weight:700}
+.orbit{transform-origin:320px 320px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{transform-box:fill-box;transform-origin:center;animation:pop .5s var(--pop) both}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s var(--rise) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.panel{background:var(--panel);border-radius:16px;padding:20px}
+.month-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.month-head h2{margin:0;margin-right:auto}
+.icon{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-size:18px;line-height:1}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:14px}
+.group{margin:14px 0 0}
+.group h4{margin:0 0 4px;font-size:14px;display:flex;align-items:center;gap:8px;font-family:var(--label);font-weight:700}
+.sw{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink);flex:none;display:inline-block}
+ul.ticks{list-style:none;margin:0;padding:0}
+ul.ticks li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+ul.ticks li:first-child{border-top:0}
+.tick{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:50%;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.tick:checked{background:var(--sun);border-color:#1C1A17}
+.tick:checked::after{content:"";width:12px;height:12px;background:#1C1A17;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pop .45s var(--pop)}
+.tick:checked+.tx .t{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+label.row{display:flex;gap:10px;align-items:flex-start;cursor:pointer;width:100%;min-height:30px}
+.tx{flex:1}
+.tx small{display:block;color:var(--muted);font-size:14px}
+.first{background:var(--sun);color:#1C1A17;border-radius:12px;padding:12px 14px;margin:12px 0}
+.first .tick{background:#fff;border-color:#1C1A17}
+.first .tx small{color:#3d3a33}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--link);color:var(--onlink);border:0;font-weight:600;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink)}
+footer{border-top:2px solid var(--ink);padding:18px 0 30px;font-size:14px}
+.bk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 0}.bk .btn{cursor:pointer;font-size:14px}
+#runway .pick button[aria-pressed=true]{background:var(--sun);color:#1C1A17;border-color:#1C1A17;transform:scale(1.04)}
+/* busineZz */
+a.edit{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.pickbiz{display:flex;align-items:center;gap:8px}
+.pickbiz select{min-height:44px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);padding:6px 12px;font-weight:600;max-width:220px}
+.kicker{margin:0 0 6px}.kicker span{margin:0 4px}
+.cap{margin:0 0 8px}
+h1 .yr{font-family:var(--disp);font-weight:700}
+#dial svg{width:100%;height:auto;display:block;max-width:600px;margin:0 auto;overflow:visible}
+#dial text{fill:var(--ink)}
+.slice{cursor:pointer}
+.slice .bgw{fill:var(--soft);stroke:var(--line);stroke-width:1}
+.slice .fillw{transition:opacity .5s var(--rise)}
+.slice:hover .bgw{fill:var(--panel)}
+.slice.sel .bgw{fill:var(--sun);opacity:.55}
+.slice:focus{outline:none}.slice:focus-visible .bgw{stroke:var(--link);stroke-width:3}
+.slab{font-family:var(--label);font-size:15px;font-weight:700}
+.slice.sel .slab{fill:var(--link)}
+.hub text.big{font-family:var(--disp);font-size:44px}
+.hub text.sm{font-family:var(--label);font-size:13px}
+.hub text.lk{font-size:15px;fill:var(--link)!important;font-weight:600}
+.spark{animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+.code{font-family:var(--label);font-size:13px;padding:2px 9px;border-radius:999px;border:1.5px solid var(--ink);display:inline-block}
+.why{margin:6px 0 10px;font-size:15px}
+.meter{height:10px;border-radius:999px;background:var(--soft);border:1.5px solid var(--ink);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--sun);width:0;transition:width .7s var(--rise)}
+.qa{margin-top:12px}
+.qa label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.qa textarea{min-height:56px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-top:10px}
+.score .dots{display:flex;gap:4px}
+.score .dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-family:var(--label);font-size:12px;padding:0}
+.score .dots button[aria-pressed=true]{background:var(--sun);color:#1C1A17;border-color:#1C1A17}
+.total{font-family:var(--label);font-weight:700;margin-top:8px}
+.navrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.navrow .sp{margin-right:auto}
+.month{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+.month select{min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 8px}
+.done-badge{font-family:var(--label);font-size:12px;background:var(--sun);color:#1C1A17;border-radius:999px;padding:2px 9px}
+/* businesses */
+.addbiz{max-width:560px;margin:0 0 24px}
+.row2{display:flex;gap:10px}.row2 input{flex:1}
+.bizcard h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bizcard select{min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 8px}
+.bizcard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.btn.warn{background:none;color:var(--path);border:2px solid var(--path)}
+.card.cur{outline:3px solid var(--link);outline-offset:2px}
+/* plan */
+.planhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.sheet{background:var(--soft);border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.sheet .pt{border-top:6px solid var(--c,var(--ink));padding-top:10px}
+.sheet .pt h3{font-family:var(--label);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.sheet .pt p{margin:0;white-space:pre-wrap}
+.sheet .empty{color:var(--muted);font-style:italic}
+.sheet-title{grid-column:1/-1}
+.sheet-title h2{font-family:var(--disp);font-size:clamp(34px,5vw,54px);margin:0}
+/* money */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:18px}
+.box{background:var(--soft);border-radius:16px;padding:18px}
+.box h2{font-size:22px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:8px;margin:6px 0;align-items:center}
+.crow input{padding:8px 10px}
+.crow .x{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:16px;padding:0}
+.csum{font-family:var(--label);font-weight:700;margin-top:10px}
+.mres .stats{margin-bottom:6px}
+#cashchart svg{width:100%;height:auto;display:block}
+#cashchart text{fill:var(--ink);font-family:var(--label);font-size:12px}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .6s var(--rise) both}
+.bar.neg{transform-origin:top}
+@keyframes grow{from{transform:scaleY(0)}}
+/* year */
+.ygrid{display:grid;grid-template-columns:200px repeat(12,minmax(46px,1fr));min-width:780px;border-top:2px solid var(--ink)}
+.ygrid>div{border-bottom:1px solid var(--line);padding:9px 6px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ygrid .yh{font-family:var(--label);font-weight:700;font-size:13px}
+.ygrid .yl{justify-content:flex-start;gap:8px;font-weight:600}
+.ygrid .now{background:var(--soft)}
+.star{width:22px;height:22px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:var(--line);animation:pop .5s var(--pop) both}
+.star.set{background:var(--link)}.star.done{background:var(--sun);outline:0}
+/* suite */
+.suite{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:30px}
+.suite a{display:block;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:16px;padding:18px;border:2px solid transparent;transition:transform .3s var(--pop)}
+.suite a:hover{transform:translateY(-3px);border-color:var(--ink)}
+.suite b{font-family:var(--disp);font-size:30px;display:block;line-height:1.1}
+.suite a[aria-current]{background:var(--panel)}
+@media print{header.top,nav,footer,.planhead .btn,section[data-v]:not(.on){display:none!important}.sheet{background:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#front" aria-label="busineZz, start here">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="9" y="9" width="18" height="18" rx="5" fill="#FFD84C" stroke="#1C1A17" stroke-width="1.5"/><path d="M13.5 13.5h9l-9 9h9" fill="none" stroke="#1C1A17" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="5" r="2.5" fill="currentColor"/></svg>
+    <span><b>busineZz</b> business onboarding</span>
+  </a>
+  <label class="pickbiz"><span class="mono">Business</span><select id="bizpick" aria-label="Choose a business"></select></label>
+  <span class="save" id="save" aria-live="polite">Saves in this browser</span>
+  <a class="edit" href="https://marrioncruz.github.io/zlanner/#front">Open Zlanner</a>
+  <a class="edit" href="https://marrioncruz.github.io/zyllabus/">Open Zyllabus</a>
+</div>
+<div class="wrap"><nav class="tabs" aria-label="Sections">
+  <a href="#front">Start here</a><a href="#steps">Steps</a><a href="#biz">Businesses</a><a href="#plan">Plan</a><a href="#money">Money</a><a href="#year">Year</a><a href="#backup">Back up</a>
+</nav></div></header>
+
+<main class="wrap">
+<section data-v="front">
+  <div class="front">
+    <div class="wheel">
+      <p class="mono muted cap">Each slice is a step. It fills as you tick its tasks.</p>
+      <div id="dial" role="group" aria-label="Onboarding dial: eight steps. Use the arrow keys to change step."></div>
+    </div>
+    <div>
+      <p class="mono kicker">The business side of the Z suite <span>·</span> Eight steps <span>·</span> Idea to open books</p>
+      <h1>busineZz <span class="yr">2027</span></h1>
+      <p class="lede">Onboard a business the way you'd onboard a new hire: one step at a time, each with a short list of tasks and a few questions to answer. Zlanner holds your life plan and Zyllabus your learning; busineZz carries a business from first idea to open books and launch.</p>
+      <div class="panel" id="steppanel"></div>
+    </div>
+  </div>
+</section>
+
+<section data-v="steps">
+  <h1>The eight steps</h1>
+  <p class="lede">Every step reads like a course unit: why it matters, the tasks to tick, and the questions to answer. Your answers fill in the Plan page. Set a target month on each step to see it on the Year page.</p>
+  <div class="cards" id="steplist"></div>
+</section>
+
+<section data-v="biz">
+  <h1>Your businesses</h1>
+  <p class="lede">Keep every idea here, from a hunch to a running business. Each one goes through the same eight steps, and the score from the Test step lets you compare them side by side.</p>
+  <form class="addbiz" id="addbiz"><label class="flabel" for="newbiz">Add a business or idea</label><div class="row2"><input type="text" id="newbiz" placeholder="Working name" maxlength="60" required><button class="btn" type="submit">Add it</button></div></form>
+  <div class="cards" id="bizlist"></div>
+</section>
+
+<section data-v="plan">
+  <div class="planhead"><div><h1>One-page plan</h1><p class="lede">Built from your answers in the steps. Change any answer there and this page follows.</p></div><button class="btn ghost" type="button" id="printplan">Print or save as PDF</button></div>
+  <div id="planpage"></div>
+</section>
+
+<section data-v="money">
+  <h1>Start-up money</h1>
+  <p class="lede">What it costs to start, what it costs each month, and when it pays back. A planning estimate, not accounting: check real figures with a tax preparer before you rely on them.</p>
+  <div class="mgrid">
+    <div class="box"><h2>Costs to start</h2><div id="startcosts"></div></div>
+    <div class="box"><h2>Costs each month</h2><div id="monthcosts"></div></div>
+    <div class="box"><h2>Sales</h2>
+      <label class="flabel" for="m-price">Price of one sale ($)</label><input type="text" inputmode="decimal" id="m-price">
+      <label class="flabel" for="m-unit">Cost to make one sale ($)</label><input type="text" inputmode="decimal" id="m-unit">
+      <label class="flabel" for="m-units">Sales you expect each month</label><input type="text" inputmode="decimal" id="m-units">
+      <label class="flabel" for="m-cash">Money you're putting in ($)</label><input type="text" inputmode="decimal" id="m-cash">
+    </div>
+  </div>
+  <div class="panel mres" id="moneyres"></div>
+</section>
+
+<section data-v="year">
+  <h1>The year at a glance</h1>
+  <p class="lede">Each row is a step; the star is the month you aim to finish it. Filled stars are finished steps. Set the months on the Steps page.</p>
+  <div class="scroll"><div class="ygrid" id="yeargrid"></div></div>
+</section>
+
+<section data-v="backup">
+  <h1>Back up and move</h1>
+  <p class="lede">busineZz saves in this browser only. Download a backup to keep a copy or to move your businesses to another device, then load it there.</p>
+  <p class="bk"><button class="btn" type="button" id="bkSave">Download a backup</button> <label class="btn ghost">Load a backup<input type="file" id="bkLoad" accept="application/json,.json" hidden></label> <span id="bkMsg" role="status"></span></p>
+  <div class="suite">
+    <a href="https://marrioncruz.github.io/zlanner/#front"><b>Zlanner</b><span>Your life plan: goals, outcomes and the year.</span></a>
+    <a href="https://marrioncruz.github.io/zyllabus/"><b>Zyllabus</b><span>Your learning: courses at your own pace.</span></a>
+    <a href="#front" aria-current="page"><b>busineZz</b><span>Your business side: idea to open books.</span></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap muted">busineZz is part of the Z suite by Studio Constellation. This public page holds no personal details: the businesses, answers and ticks you add live in this browser only.</div></footer>
+<script>
+{
+const KEY='bz27';
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=MONTHS.map(m=>m.slice(0,3));
+const C=['var(--sun)','var(--link)','var(--path)','var(--hom)','var(--com)','var(--skl)','var(--cre)','var(--ink)'];
+const STEPS=[
+ {id:'idea',code:'BIZ 101',name:'Idea',why:'Say what the business is in one sentence, who it is for and what problem it solves. Everything after this builds on it.',
+  t:['Write the idea in one sentence','Name the people it is for','List three ways people solve this problem today'],
+  q:[['name','Working name'],['pitch','The idea in one sentence'],['who','Who it is for'],['problem','The problem it solves']]},
+ {id:'test',code:'BIZ 102',name:'Test',why:'Check the idea with real people before you spend money. Score it on five questions so you can compare it with your other ideas.',
+  t:['Talk to five people who might buy it','Find three businesses doing something close','Write down what surprised you'],
+  q:[['learned','What you learned from those talks'],['rivals','Who else does this, and how you differ']],score:true},
+ {id:'plan',code:'BIZ 201',name:'Plan',why:'Fit the whole business on one page: what you sell, to whom, how they find you, and what it costs.',
+  t:['Decide the first thing you will sell','Choose two ways customers will find you','Write why you are the one to do this'],
+  q:[['offer','What you sell first'],['channels','How customers find you'],['edge','Why you, and why now']]},
+ {id:'brand',code:'BIZ 202',name:'Brand',why:'Give the business a name, a look and a place to be found, and check that nobody else already owns them.',
+  t:['Check the name is free to use in your state','Claim the web address and social handles','Pick colors and type','Make a simple mark or logo'],
+  q:[['brandname','Final name'],['look','Colors, type and feel'],['handles','Web address and handles']]},
+ {id:'money',code:'BIZ 203',name:'Money',why:'Know what it costs to start, what it costs each month, and how many sales it takes to pay that back. The Money page does the math.',
+  t:['List the costs to start','List the monthly costs','Set a price for one sale','Decide how you will pay for the start'],
+  q:[['funding','How you will pay for the start'],['pricing','How you set the price']],money:true},
+ {id:'setup',code:'BIZ 301',name:'Set up',why:'Make it official. Rules differ by city and state, so check each item with your local office before you count on it.',
+  t:['Choose a business structure (for example, sole owner or LLC)','Register the business name if your state asks','Get a free EIN from the IRS if you need one','Open a separate business bank account','Check city and state licenses or permits'],
+  q:[['structure','Structure you chose and why'],['permits','Licenses or permits you need']]},
+ {id:'books',code:'BIZ 302',name:'Open the books',why:'Keep business money apart and written down from day one, so taxes and decisions are easy later.',
+  t:['Pick how you will track money (sheet or app)','Set up income and expense categories','Record your start-up costs','Make an invoice or receipt template','Choose a monthly day to check the numbers'],
+  q:[['tracking','How you track money'],['closeday','Your monthly check-in day']]},
+ {id:'launch',code:'BIZ 401',name:'Launch',why:'Open the doors to real customers, then look back after a month and adjust.',
+  t:['Set a launch date','List your first ten customers to reach','Announce it','Make your first sale','Review what worked after 30 days'],
+  q:[['launchdate','Launch date'],['first10','Your first ten customers'],['review','What you will change after 30 days']]}
+];
+const SCORE=[['want','People want it'],['make','I can make or do it'],['cheap','It is cheap to start'],['time','It fits my time'],['joy','I would enjoy it']];
+const STATUS=['Idea','Testing','Planning','Setting up','Running','Parked'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const money=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const uid=()=>Math.random().toString(36).slice(2,9);
+function blank(name){return{id:uid(),name:name||'My business',status:'Idea',t:{},a:{},score:{},months:{},costs:{start:[],month:[]},m:{price:'',unit:'',units:'',cash:''}}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!Array.isArray(S.biz)||!S.biz.length){S={biz:[blank('My first business')],sel:0,step:0}}
+S.biz.forEach(b=>{b.t=b.t||{};b.a=b.a||{};b.score=b.score||{};b.months=b.months||{};b.costs=b.costs||{start:[],month:[]};b.m=b.m||{}});
+if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;
+S.step=Math.min(Math.max(+S.step||0,0),7);
+const B=()=>S.biz.find(b=>b.id===S.cur)||S.biz[0];
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#save').textContent='Saved in this browser'}catch(e){$('#save').textContent='Could not save here'}},250)}
+const stepDone=(b,i)=>STEPS[i].t.filter((x,j)=>b.t[STEPS[i].id+j]).length;
+const stepPct=(b,i)=>stepDone(b,i)/STEPS[i].t.length;
+const allPct=b=>{let d=0,n=0;STEPS.forEach((s,i)=>{d+=stepDone(b,i);n+=s.t.length});return n?d/n:0};
+const stepsFinished=b=>STEPS.filter((s,i)=>stepPct(b,i)===1).length;
+const scoreTotal=b=>SCORE.reduce((a,[k])=>a+(b.score[k]||0),0);
+
+/* ---------- dial ---------- */
+function polar(r,a){return[320+r*Math.cos(a),320+r*Math.sin(a)]}
+function arc(r0,r1,a0,a1){const[x0,y0]=polar(r1,a0),[x1,y1]=polar(r1,a1),[x2,y2]=polar(r0,a1),[x3,y3]=polar(r0,a0);const L=a1-a0>Math.PI?1:0;
+ return`M${x0} ${y0}A${r1} ${r1} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`}
+function drawDial(){
+ const b=B(),n=STEPS.length,seg=2*Math.PI/n,st=-Math.PI/2,R0=128,R1=268;
+ let h=`<svg viewBox="-20 -20 680 680" aria-hidden="false">`;
+ h+=`<g class="orbit"><circle cx="320" cy="320" r="300" fill="none" stroke="var(--line)" stroke-dasharray="2 7"/><circle cx="320" cy="20" r="5" fill="var(--ink)"/><circle cx="620" cy="320" r="3" fill="var(--path)"/></g>`;
+ STEPS.forEach((s,i)=>{
+  const a0=st+i*seg+.012,a1=st+(i+1)*seg-.012,p=stepPct(b,i),rf=R0+(R1-R0)*p;
+  const[lx,ly]=polar(R1+28,st+(i+.5)*seg);
+  h+=`<g class="slice${i===S.step?' sel':''}" data-i="${i}" tabindex="${i===S.step?0:-1}" role="button" aria-pressed="${i===S.step}" aria-label="${esc(s.name)}: ${stepDone(b,i)} of ${s.t.length} tasks done">
+   <path class="bgw" d="${arc(R0,R1,a0,a1)}"/>
+   ${p>0?`<path class="fillw dot" d="${arc(R0,rf,a0,a1)}" fill="${C[i]}" stroke="var(--ink)" stroke-width="1.5" style="animation-delay:${i*60}ms"/>`:''}
+   <text class="slab" x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle">${i+1} ${esc(s.name)}</text></g>`;
+ });
+ // constellation: finished steps joined by a line
+ const pts=STEPS.map((s,i)=>stepPct(b,i)===1?polar(R1-14,st+(i+.5)*seg):null).filter(Boolean);
+ if(pts.length>1){const d='M'+pts.map(p=>p.join(' ')).join('L');h+=`<path d="${d}" fill="none" stroke="var(--path)" stroke-width="2.5" stroke-linecap="round" class="path" style="--len:2400"/>`}
+ pts.forEach(([x,y],k)=>h+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5" class="dot spark" style="animation-delay:${k*200}ms"/>`);
+ const cur=STEPS[S.step];
+ h+=`<g class="hub"><circle cx="320" cy="320" r="112" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle cx="320" cy="320" r="100" fill="none" stroke="var(--ink)" stroke-width="1"/>
+  <text class="sm" x="320" y="268" text-anchor="middle">Step ${S.step+1} of ${n}</text>
+  <text class="big" x="320" y="322" text-anchor="middle">${esc(cur.name.length>9?cur.name.split(' ').pop():cur.name)}</text>
+  <text class="lk" x="320" y="360" text-anchor="middle">${Math.round(allPct(b)*100)}% onboarded</text>
+  <text class="sm" x="320" y="384" text-anchor="middle">${esc(b.name.slice(0,22))}</text></g></svg>`;
+ $('#dial').innerHTML=h;
+ $('#dial').querySelectorAll('.slice').forEach(g=>{
+  g.addEventListener('click',()=>{S.step=+g.dataset.i;save();renderFront()});
+  g.addEventListener('keydown',e=>{let i=S.step;if(e.key==='ArrowRight'||e.key==='ArrowDown')i=(i+1)%n;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')i=(i+n-1)%n;else if(e.key==='Enter'||e.key===' '){e.preventDefault();return}else return;
+   e.preventDefault();S.step=i;save();renderFront();$('#dial .slice.sel')?.focus()});
+ });
+}
+
+/* ---------- a step's body (shared by front panel and cards) ---------- */
+function stepBody(i,where){
+ const b=B(),s=STEPS[i],d=stepDone(b,i),next=s.t.findIndex((x,j)=>!b.t[s.id+j]);
+ let h=`<div class="meter" aria-hidden="true"><i style="width:${stepPct(b,i)*100}%"></i></div><p class="mono">${d} of ${s.t.length} tasks done${d===s.t.length?' <span class="done-badge">Step finished</span>':''}</p>`;
+ h+=`<ul class="ticks">`+s.t.map((x,j)=>{const k=s.id+j,id=`${where}-${k}`;
+  return`<li${j===next?' class="first"':''}><label class="row" for="${id}"><input class="tick" type="checkbox" id="${id}" data-tick="${k}"${b.t[k]?' checked':''}><span class="tx"><span class="t">${esc(x)}</span>${j===next?'<small>Next up</small>':''}</span></label></li>`}).join('')+`</ul>`;
+ h+=`<div class="qa">`+s.q.map(([k,l])=>`<label for="${where}-q-${k}">${esc(l)}</label><textarea id="${where}-q-${k}" data-q="${k}" rows="2">${esc(b.a[k]||'')}</textarea>`).join('')+`</div>`;
+ if(s.score){h+=`<div class="score" role="group" aria-label="Score the idea, 1 to 5">`+SCORE.map(([k,l])=>`<span>${esc(l)}</span><span class="dots">${[1,2,3,4,5].map(v=>`<button type="button" data-score="${k}" data-v="${v}" aria-pressed="${(b.score[k]||0)===v}" aria-label="${esc(l)}: ${v}">${v}</button>`).join('')}</span>`).join('')+`</div><p class="total">Score ${scoreTotal(b)} of 25</p>`}
+ if(s.money)h+=`<p><a class="btn ghost sm" href="#money">Open the Money page</a></p>`;
+ h+=`<div class="month"><label for="${where}-mo-${s.id}">Aim to finish in</label><select id="${where}-mo-${s.id}" data-month="${s.id}"><option value="">No month yet</option>${MONTHS.map((m,mi)=>`<option value="${mi}"${String(b.months[s.id])===String(mi)?' selected':''}>${m} 2027</option>`).join('')}</select></div>`;
+ return h;
+}
+function wire(root){
+ root.querySelectorAll('[data-tick]').forEach(el=>el.addEventListener('change',()=>{B().t[el.dataset.tick]=el.checked;autoStatus();save();renderAll(el.id)}));
+ root.querySelectorAll('[data-q]').forEach(el=>el.addEventListener('input',()=>{B().a[el.dataset.q]=el.value;$('#save').textContent='Saving';save();if(el.dataset.q==='name')renderPick()}));
+ root.querySelectorAll('[data-score]').forEach(el=>el.addEventListener('click',()=>{const b=B();b.score[el.dataset.score]=(b.score[el.dataset.score]===+el.dataset.v)?0:+el.dataset.v;save();renderAll(el.id||null)}));
+ root.querySelectorAll('[data-month]').forEach(el=>el.addEventListener('change',()=>{const b=B();if(el.value==='')delete b.months[el.dataset.month];else b.months[el.dataset.month]=+el.value;save();renderYear()}));
+}
+function autoStatus(){const b=B();if(b.status==='Parked')return;const f=stepsFinished(b);
+ const st=f>=7?'Running':f>=5?'Setting up':f>=2?'Planning':f>=1?'Testing':'Idea';if(STATUS.indexOf(st)>STATUS.indexOf(b.status)||b.status==='Idea')b.status=st}
+
+function renderFront(){
+ drawDial();
+ const i=S.step,s=STEPS[i];
+ $('#steppanel').innerHTML=`<div class="month-head"><h2><span class="code">${s.code}</span> ${esc(s.name)}</h2>
+  <button class="icon" type="button" id="prevstep" aria-label="Previous step">‹</button><button class="icon" type="button" id="nextstep" aria-label="Next step">›</button></div>
+  <p class="why">${esc(s.why)}</p>${stepBody(i,'f')}`;
+ wire($('#steppanel'));
+ $('#prevstep').onclick=()=>{S.step=(i+STEPS.length-1)%STEPS.length;save();renderFront()};
+ $('#nextstep').onclick=()=>{S.step=(i+1)%STEPS.length;save();renderFront()};
+}
+function renderSteps(){
+ $('#steplist').innerHTML=STEPS.map((s,i)=>`<article class="card" style="--c:${C[i]}" id="card-${s.id}"><div class="meta"><span class="code">${s.code}</span><span>Step ${i+1} of ${STEPS.length}</span></div><h3>${esc(s.name)}</h3><p class="why">${esc(s.why)}</p>${stepBody(i,'s')}</article>`).join('');
+ wire($('#steplist'));
+}
+function renderPick(){
+ const p=$('#bizpick');p.innerHTML=S.biz.map(b=>`<option value="${b.id}"${b.id===S.cur?' selected':''}>${esc(b.a.name||b.name)}</option>`).join('');
+}
+function renderBiz(){
+ const rows=S.biz.map(b=>({b,sc:scoreTotal(b)}));
+ $('#bizlist').innerHTML=rows.map(({b,sc},k)=>`<article class="card bizcard${b.id===S.cur?' cur':''}" style="--c:${C[k%C.length]}">
+  <h3>${esc(b.a.name||b.name)} ${b.id===S.cur?'<span class="done-badge">Open now</span>':''}</h3>
+  <p class="muted">${esc(b.a.pitch||'No one-sentence idea yet.')}</p>
+  <div class="meter" aria-hidden="true"><i style="width:${allPct(b)*100}%"></i></div>
+  <p class="mono">${stepsFinished(b)} of 8 steps · ${Math.round(allPct(b)*100)}% onboarded · score ${sc} of 25</p>
+  <label class="flabel" for="st-${b.id}">Status</label><select id="st-${b.id}" data-status="${b.id}">${STATUS.map(x=>`<option${x===b.status?' selected':''}>${x}</option>`).join('')}</select>
+  <div class="acts"><button class="btn sm" type="button" data-open="${b.id}">Open its steps</button><button class="btn warn sm" type="button" data-del="${b.id}">Remove</button></div></article>`).join('');
+ $('#bizlist').querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>{S.cur=el.dataset.open;save();renderAll();location.hash='#front'});
+ $('#bizlist').querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{S.biz.find(b=>b.id===el.dataset.status).status=el.value;save()});
+ $('#bizlist').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{const b=S.biz.find(x=>x.id===el.dataset.del);
+  if(!confirm(`Remove ${b.a.name||b.name} and everything in it from this browser? A backup keeps a copy.`))return;
+  S.biz=S.biz.filter(x=>x!==b);if(!S.biz.length)S.biz=[blank('My first business')];if(S.cur===b.id)S.cur=S.biz[0].id;save();renderAll()});
+}
+function renderPlan(){
+ const b=B(),a=b.a,P=(t,k,c)=>`<div class="pt" style="--c:${c}"><h3>${t}</h3><p${a[k]?'':' class="empty"'}>${esc(a[k]||'Not answered yet')}</p></div>`;
+ const m=calc(b);
+ $('#planpage').innerHTML=`<div class="sheet"><div class="sheet-title"><p class="mono">One-page plan · ${esc(b.status)} · ${Math.round(allPct(b)*100)}% onboarded</p><h2>${esc(a.brandname||a.name||b.name)}</h2><p class="lede" style="margin:6px 0 0">${esc(a.pitch||'')}</p></div>
+  ${P('Who it is for','who',C[0])}${P('The problem','problem',C[1])}${P('What you sell first','offer',C[2])}${P('How customers find you','channels',C[3])}${P('Why you, why now','edge',C[4])}${P('Who else does this','rivals',C[5])}${P('What you learned','learned',C[6])}
+  <div class="pt" style="--c:var(--sun)"><h3>Money</h3><p>To start: ${money(m.start)}. Each month: ${money(m.month)}. ${m.profit>0?`Profit each month: ${money(m.profit)}. ${m.payback?`Pays back in about ${m.payback} months.`:''}`:'Add a price and sales on the Money page to see payback.'}</p></div>
+  ${P('Structure','structure',C[7])}${P('Brand look','look',C[0])}${P('Launch date','launchdate',C[2])}${P('First ten customers','first10',C[3])}
+  <div class="pt"><h3>Idea score</h3><p>${scoreTotal(b)} of 25</p></div></div>`;
+}
+function calc(b){const start=b.costs.start.reduce((s,r)=>s+num(r.v),0),month=b.costs.month.reduce((s,r)=>s+num(r.v),0);
+ const per=num(b.m.price)-num(b.m.unit),units=num(b.m.units),profit=per*units-month,cash=num(b.m.cash);
+ const payback=profit>0?Math.ceil(Math.max(0,start)/profit):0;
+ const be=per>0?Math.ceil(month/per):0;
+ const line=[];let c=cash-start;for(let i=0;i<12;i++){c+=profit;line.push(c)}
+ return{start,month,per,units,profit,cash,payback,be,line}}
+function costRows(kind){
+ const b=B(),el=$('#'+(kind==='start'?'startcosts':'monthcosts')),rows=b.costs[kind];
+ el.innerHTML=rows.map((r,i)=>`<div class="crow"><input type="text" aria-label="Cost" value="${esc(r.n)}" data-cn="${i}" placeholder="What it is"><input type="text" inputmode="decimal" aria-label="Amount in dollars" value="${esc(r.v)}" data-cv="${i}" placeholder="$"><button class="x" type="button" data-cx="${i}" aria-label="Remove this cost">×</button></div>`).join('')+
+  `<p><button class="btn ghost sm" type="button" data-cadd="1">Add a cost</button></p><p class="csum">Total ${money(rows.reduce((s,r)=>s+num(r.v),0))}${kind==='month'?' a month':''}</p>`;
+ el.querySelectorAll('[data-cn]').forEach(x=>x.oninput=()=>{rows[x.dataset.cn].n=x.value;save()});
+ el.querySelectorAll('[data-cv]').forEach(x=>x.oninput=()=>{rows[x.dataset.cv].v=x.value;save();el.querySelector('.csum').textContent='Total '+money(rows.reduce((s,r)=>s+num(r.v),0))+(kind==='month'?' a month':'');renderMoneyRes()});
+ el.querySelectorAll('[data-cx]').forEach(x=>x.onclick=()=>{rows.splice(+x.dataset.cx,1);save();costRows(kind);renderMoneyRes()});
+ el.querySelector('[data-cadd]').onclick=()=>{rows.push({n:'',v:''});save();costRows(kind);el.querySelectorAll('[data-cn]')[rows.length-1]?.focus()};
+}
+function renderMoney(){const b=B();costRows('start');costRows('month');
+ [['price','m-price'],['unit','m-unit'],['units','m-units'],['cash','m-cash']].forEach(([k,id])=>{const el=$('#'+id);el.value=b.m[k]||'';el.oninput=()=>{B().m[k]=el.value;save();renderMoneyRes()}});
+ renderMoneyRes()}
+function renderMoneyRes(){
+ const m=calc(B());
+ const W=720,H=220,pad=28,max=Math.max(1,...m.line.map(Math.abs)),bw=(W-pad*2)/12,zero=H/2;
+ let svg=`<svg viewBox="0 0 ${W} ${H+24}" role="img" aria-label="Cash on hand at the end of each month of the first year"><line x1="${pad}" x2="${W-pad}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ m.line.forEach((v,i)=>{const h=Math.abs(v)/max*(H/2-16),x=pad+i*bw+6,y=v>=0?zero-h:zero;
+  svg+=`<rect class="bar${v<0?' neg':''}" x="${x}" y="${y}" width="${bw-12}" height="${Math.max(h,1)}" rx="5" fill="${v>=0?'var(--sun)':'var(--path)'}" stroke="var(--ink)" stroke-width="1.2" style="animation-delay:${i*45}ms"><title>${MS[i]}: ${money(v)}</title></rect><text x="${x+(bw-12)/2}" y="${H+18}" text-anchor="middle">${MS[i]}</text>`});
+ svg+=`</svg>`;
+ $('#moneyres').innerHTML=`<div class="month-head"><h2>When it pays back</h2></div>
+  <div class="stats"><div class="stat"><b>${money(m.start)}</b><span>to start</span></div><div class="stat"><b>${money(m.profit)}</b><span>${m.profit>=0?'profit':'loss'} each month</span></div>
+  <div class="stat"><b>${m.be||'–'}</b><span>sales a month to cover costs</span></div><div class="stat"><b>${m.payback?m.payback+' mo':'–'}</b><span>to pay back the start</span></div></div>
+  <p class="mono">Cash on hand at the end of each month, starting with the money you put in.</p><div id="cashchart">${svg}</div>`;
+}
+function renderYear(){
+ const b=B(),now=new Date(),cm=now.getFullYear()===2027?now.getMonth():-1;
+ let h=`<div class="yh yl">Step</div>`+MS.map((m,i)=>`<div class="yh${i===cm?' now':''}">${m}</div>`).join('');
+ STEPS.forEach((s,i)=>{const mo=b.months[s.id],done=stepPct(b,i)===1;
+  h+=`<div class="yl"><span class="sw" style="background:${C[i]}"></span>${i+1} ${esc(s.name)}</div>`+MS.map((m,k)=>`<div class="${k===cm?'now':''}">${mo===k?`<span class="star ${done?'done':'set'}" title="${esc(s.name)}: aim for ${MONTHS[k]}${done?', finished':''}" style="animation-delay:${i*50}ms"></span>`:''}</div>`).join('')});
+ $('#yeargrid').innerHTML=h;
+}
+function renderAll(focusId){renderPick();renderFront();renderSteps();renderBiz();renderPlan();renderMoney();renderYear();if(focusId){const el=document.getElementById(focusId);el?.focus({preventScroll:true})}}
+
+/* ---------- views ---------- */
+const VIEWS=['front','steps','biz','plan','money','year','backup'];
+function route(){const v=(location.hash||'#front').slice(1);const view=VIEWS.includes(v)?v:'front';
+ document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
+ document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(view==='plan')renderPlan();if(view==='year')renderYear();if(view==='biz')renderBiz();if(view==='money')renderMoney();if(view==='steps')renderSteps();if(view==='front')renderFront();
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+$('#bizpick').addEventListener('change',e=>{S.cur=e.target.value;save();renderAll()});
+$('#addbiz').addEventListener('submit',e=>{e.preventDefault();const v=$('#newbiz').value.trim();if(!v)return;const b=blank(v);b.a.name=v;S.biz.push(b);S.cur=b.id;S.step=0;$('#newbiz').value='';save();renderAll();location.hash='#front'});
+$('#printplan').onclick=()=>window.print();
+$('#bkSave').onclick=()=>{const blob=new Blob([JSON.stringify({app:'busineZz',v:1,saved:new Date().toISOString(),data:S},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='businezz-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();$('#bkMsg').textContent='Backup downloaded.'};
+$('#bkLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='busineZz'||!j.data||!Array.isArray(j.data.biz))throw 0;
+ if(!confirm('Replace the businesses in this browser with the ones in this backup?'))return;S=j.data;S.biz.forEach(b=>{b.t=b.t||{};b.a=b.a||{};b.score=b.score||{};b.months=b.months||{};b.costs=b.costs||{start:[],month:[]};b.m=b.m||{}});if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;S.step=S.step||0;save();renderAll();$('#bkMsg').textContent='Backup loaded.'}
+ catch(err){$('#bkMsg').textContent='That file is not a busineZz backup.'}};r.readAsText(f);e.target.value=''};
+renderPick();route();
+}
+</script>
+</body>
+</html>
