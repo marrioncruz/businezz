@@ -1,6 +1,6 @@
 # busineZz
 
-The business side of the Z suite by Studio Constellation, next to Zlanner (life plan) and Zyllabus (learning).
+The business side of the life Z-uite by Studio Constellation, next to Zlanner (life plan) and Zyllabus (learning).
 
 Live at https://marrioncruz.github.io/businezz/
 
