@@ -405,7 +405,7 @@ const STEPS=[
  {id:'brand',code:'BIZ 202',name:'Brand',why:'Give the business a name, a look and a place to be found, and check that nobody else already owns them.',
   t:['Check the name is free to use in your state','Claim the web address and social handles','Pick colors and type','Make a simple mark or logo'],
   q:[['brandname','Final name'],['look','Colors, type and feel'],['handles','Web address and handles']]},
- {id:'money',code:'BIZ 203',name:'Money',why:'Know what it costs to start, what it costs each month, and how many sales it takes to pay that back. The Money page does the math.',
+ {id:'money',code:'BIZ 203',name:'Money',why:'Know what it costs to start, what it costs each month, and how many sales it takes to pay that back. The Start-up page does the math.',
   t:['List the costs to start','List the monthly costs','Set a price for one sale','Decide how you will pay for the start'],
   q:[['funding','How you will pay for the start'],['pricing','How you set the price']],money:true},
  {id:'setup',code:'BIZ 301',name:'Set up',why:'Make it official. Rules differ by city and state, so check each item with your local office before you count on it.',
@@ -483,7 +483,7 @@ function stepBody(i,where){
   return`<li${j===next?' class="first"':''}><label class="row" for="${id}"><input class="tick" type="checkbox" id="${id}" data-tick="${k}"${b.t[k]?' checked':''}><span class="tx"><span class="t">${esc(x)}</span>${j===next?'<small>Next up</small>':''}</span></label></li>`}).join('')+`</ul>`;
  h+=`<div class="qa">`+s.q.map(([k,l])=>`<label for="${where}-q-${k}">${esc(l)}</label><textarea id="${where}-q-${k}" data-q="${k}" rows="2">${esc(b.a[k]||'')}</textarea>`).join('')+`</div>`;
  if(s.score){h+=`<div class="score" role="group" aria-label="Score the idea, 1 to 5">`+SCORE.map(([k,l])=>`<span>${esc(l)}</span><span class="dots">${[1,2,3,4,5].map(v=>`<button type="button" data-score="${k}" data-v="${v}" aria-pressed="${(b.score[k]||0)===v}" aria-label="${esc(l)}: ${v}">${v}</button>`).join('')}</span>`).join('')+`</div><p class="total">Score ${scoreTotal(b)} of 25</p>`}
- if(s.money)h+=`<p><a class="btn ghost sm" href="#money">Open the Money page</a></p>`;
+ if(s.money)h+=`<p><a class="btn ghost sm" href="#money">Open the Start-up page</a></p>`;
  h+=`<div class="month"><label for="${where}-mo-${s.id}">Aim to finish in</label><select id="${where}-mo-${s.id}" data-month="${s.id}"><option value="">No month yet</option>${MONTHS.map((m,mi)=>`<option value="${mi}"${String(b.months[s.id])===String(mi)?' selected':''}>${m} 2027</option>`).join('')}</select></div>`;
  return h;
 }
@@ -557,7 +557,7 @@ function renderMoney(){const b=B();costRows('start');costRows('month');
  renderMoneyRes()}
 function renderMoneyRes(){
  const m=calc(B());
- const W=720,H=220,pad=28,max=Math.max(1,...m.line.map(Math.abs)),bw=(W-pad*2)/12,zero=H/2;
+ const W=900,H=200,pad=28,max=Math.max(1,...m.line.map(Math.abs)),bw=(W-pad*2)/12,zero=H/2;
  let svg=`<svg viewBox="0 0 ${W} ${H+24}" role="img" aria-label="Cash on hand at the end of each month of the first year"><line x1="${pad}" x2="${W-pad}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1.5"/>`;
  m.line.forEach((v,i)=>{const h=Math.abs(v)/max*(H/2-16),x=pad+i*bw+6,y=v>=0?zero-h:zero;
   svg+=`<rect class="bar${v<0?' neg':''}" x="${x}" y="${y}" width="${bw-12}" height="${Math.max(h,1)}" rx="5" fill="${v>=0?'var(--sun)':'var(--path)'}" stroke="var(--ink)" stroke-width="1.2" style="animation-delay:${i*45}ms"><title>${MS[i]}: ${money(v)}</title></rect><text x="${x+(bw-12)/2}" y="${H+18}" text-anchor="middle">${MS[i]}</text>`});
@@ -712,7 +712,7 @@ function renderReports(){
  const ded=b.exp.filter(e=>e.status==='Paid'&&e.deduct&&(e.date||'').startsWith(Y)).reduce((s,e)=>s+num(e.amount),0);
  const owed=b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Sent').reduce((s,v)=>s+invTotal(v),0),owe=b.exp.filter(e=>e.status==='Unpaid').reduce((s,e)=>s+num(e.amount),0);
  const taxRate=num(b.set.tax);const taxable=Math.max(0,I-ded-mded);
- const W=720,H=220,pad=24,max=Math.max(1,...inc,...out),bw=(W-pad*2)/12;
+ const W=900,H=170,pad=24,max=Math.max(1,...inc,...out),bw=(W-pad*2)/12;
  let svg=`<svg viewBox="0 0 ${W} ${H+26}" role="img" aria-label="Money in and money out each month of ${Y}"><line x1="${pad}" x2="${W-pad}" y1="${H}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/>`;
  for(let i=0;i<12;i++){const x=pad+i*bw,hi=inc[i]/max*(H-12),ho=out[i]/max*(H-12),w=(bw-14)/2;
   svg+=`<rect class="bar" x="${x+5}" y="${H-hi}" width="${w}" height="${Math.max(hi,0.5)}" rx="4" fill="var(--sun)" stroke="var(--ink)" stroke-width="1" style="animation-delay:${i*40}ms"><title>${MS[i]} in: ${money(inc[i])}</title></rect><rect class="bar" x="${x+7+w}" y="${H-ho}" width="${w}" height="${Math.max(ho,0.5)}" rx="4" fill="var(--path)" stroke="var(--ink)" stroke-width="1" style="animation-delay:${i*40+20}ms"><title>${MS[i]} out: ${money(out[i])}</title></rect><text x="${x+bw/2}" y="${H+18}" text-anchor="middle">${MS[i]}</text>`}
