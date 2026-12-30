@@ -175,6 +175,80 @@ h1 .yr{font-family:var(--disp);font-weight:700}
 .suite b{font-family:var(--disp);font-size:30px;display:block;line-height:1.1}
 .suite a[aria-current]{background:var(--panel)}
 @media print{header.top,nav,footer,.planhead .btn,section[data-v]:not(.on){display:none!important}.sheet{background:none}}
+textarea,input[type=text],input[type=date],input[type=number]{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:70px;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--link);outline:none}
+.flabel{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.stats.big{margin:0 0 18px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px;margin:0 0 18px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.form{background:var(--soft);border-radius:16px;padding:18px;margin:0 0 18px;animation:rise .4s var(--rise) both}
+.form h2{font-size:22px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0 12px}
+.fgrid select,.lrow select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) 80px 110px 44px;gap:8px;margin:6px 0;align-items:center}
+.lrow input{padding:8px 10px}
+.check{display:flex;gap:8px;align-items:center;margin:14px 0 0;font-weight:600}
+.check input{width:22px;height:22px}
+.list{border-top:2px solid var(--ink)}
+.li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);animation:rise .4s var(--rise) both}
+.li b{display:block}.li small{color:var(--muted);font-size:14px}
+.li .amt{font-family:var(--label);font-weight:700;font-size:15px;text-align:right}
+.li .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;grid-column:1/-1}
+.pill{font-family:var(--label);font-size:12px;border-radius:999px;padding:2px 9px;border:1.5px solid var(--ink)}
+.pill.paid{background:var(--sun);color:#1C1A17;border-color:#1C1A17}.pill.sent{background:var(--link);color:var(--onlink);border-color:var(--link)}.pill.late,.pill.unpaid{background:var(--path);color:#fff;border-color:var(--path)}
+.empty{color:var(--muted);padding:16px 4px}
+.btn.link{background:none;color:var(--link);border:0;padding:8px 6px;min-height:40px;text-decoration:underline}
+/* reports */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.chart svg{width:100%;height:auto;display:block}.chart text{fill:var(--ink);font-family:var(--label);font-size:12px}
+.hbar{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.hbar i{display:block;height:14px;border-radius:999px;background:var(--path);border:1.5px solid var(--ink);transform-origin:left;animation:widen .7s var(--rise) both}
+@keyframes widen{from{transform:scaleX(0)}}
+.hbar span:last-child{font-family:var(--label);text-align:right}
+table.pl{width:100%;border-collapse:collapse;font-size:15px}
+table.pl td{padding:7px 4px;border-bottom:1px solid var(--line)}table.pl td:last-child{text-align:right;font-family:var(--label)}
+table.pl tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+/* calendar */
+.calwrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+.calgrid .dh{font-family:var(--label);font-size:12px;font-weight:700;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calgrid button{min-height:78px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;text-align:left;padding:6px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.calgrid button .n{font-size:20px;font-weight:700;line-height:1}
+.calgrid button.out{color:var(--muted);opacity:.5}
+.calgrid button.today .n{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 7px}
+.calgrid button.sel{background:var(--panel)}
+.calgrid .dots{display:flex;gap:3px;flex-wrap:wrap}
+.calgrid .dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ink);animation:pop .4s var(--pop) both}
+.calgrid .st{font-size:13px;color:var(--link)}
+@media(max-width:600px){.calgrid button{min-height:56px}.calgrid button .n{font-size:16px}}
+#printinv{display:none}
+@media print{body.printing-inv>*:not(#printinv){display:none!important}body.printing-inv #printinv{display:block}}
+.inv{max-width:760px;margin:0 auto;font-size:15px}
+.inv .ih{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1C1A17;padding-bottom:12px;margin-bottom:16px}
+.inv h1{font-family:var(--disp)}
+.inv table{width:100%;border-collapse:collapse;margin:16px 0}.inv th,.inv td{text-align:left;padding:8px;border-bottom:1px solid #cfc6b0}.inv td.r,.inv th.r{text-align:right}
+/* outcomes */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:8px 0 22px;position:relative}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}}
+.road .yr{padding:16px 18px 18px;border-top:4px solid var(--ink);position:relative}
+.road .yr::before{content:"";position:absolute;top:-12px;left:18px;width:20px;height:20px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);animation:pop .5s var(--pop) both}
+.road .yr:nth-child(2)::before{background:var(--link);animation-delay:.15s}.road .yr:nth-child(3)::before{background:var(--path);animation-delay:.3s}
+.road .yr h3{font-family:var(--disp);font-size:34px;margin:6px 0}
+.road ul{margin:0;padding-left:18px}.road li{margin:4px 0}.road li.done{text-decoration:line-through;color:var(--muted)}
+.miniroad{display:flex;gap:10px;align-items:center;flex-wrap:wrap;text-decoration:none;color:var(--ink);margin:0 0 14px;font-family:var(--label);font-size:13px}
+.miniroad b{font-family:var(--disp);font-size:22px;font-weight:700}
+.miniroad i{width:28px;height:2px;background:var(--ink)}
+.ocard .yrtag{font-family:var(--disp);font-size:22px}
+.ocard input[type=text].ot{font-weight:700;font-size:18px}
+.qrow{display:grid;grid-template-columns:26px 54px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.qrow .mono{font-size:12px}
+.qrow input[type=text]{padding:7px 10px;font-size:15px}
+.from{font-family:var(--label);font-size:12px;border:1.5px solid var(--link);color:var(--link);border-radius:999px;padding:1px 8px}
+.review{margin-top:22px}
+.review .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 16px}
+.pulllist{list-style:none;padding:0;margin:8px 0}.pulllist li{padding:6px 0;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -189,7 +263,7 @@ h1 .yr{font-family:var(--disp);font-weight:700}
   <a class="edit" href="https://marrioncruz.github.io/zyllabus/">Open Zyllabus</a>
 </div>
 <div class="wrap"><nav class="tabs" aria-label="Sections">
-  <a href="#front">Start here</a><a href="#steps">Steps</a><a href="#biz">Businesses</a><a href="#plan">Plan</a><a href="#money">Money</a><a href="#year">Year</a><a href="#backup">Back up</a>
+  <a href="#front">Start here</a><a href="#outcomes">Outcomes</a><a href="#steps">Steps</a><a href="#biz">Businesses</a><a href="#plan">Plan</a><a href="#money">Start-up</a><a href="#sales">Sales</a><a href="#spend">Expenses</a><a href="#reports">Reports</a><a href="#cal">Calendar</a><a href="#year">Year</a><a href="#backup">Back up</a>
 </nav></div></header>
 
 <main class="wrap">
@@ -200,12 +274,24 @@ h1 .yr{font-family:var(--disp);font-weight:700}
       <div id="dial" role="group" aria-label="Onboarding dial: eight steps. Use the arrow keys to change step."></div>
     </div>
     <div>
-      <p class="mono kicker">The business side of the Z suite <span>·</span> Eight steps <span>·</span> Idea to open books</p>
+      <p class="mono kicker">The business side of your life plan <span>·</span> Eight steps <span>·</span> Idea to open books</p>
       <h1>busineZz <span class="yr">2027</span></h1>
-      <p class="lede">Onboard a business the way you'd onboard a new hire: one step at a time, each with a short list of tasks and a few questions to answer. Zlanner holds your life plan and Zyllabus your learning; busineZz carries a business from first idea to open books and launch.</p>
+      <p class="lede">Zlanner plans your life and Zyllabus your learning. busineZz plans the business side: the outcomes you want by 2027, 2029 and 2031, and each business that gets you there, onboarded the way you'd onboard a new hire, one step at a time from first idea to open books.</p>
+      <a class="miniroad" href="#outcomes" id="miniroad"></a>
       <div class="panel" id="steppanel"></div>
     </div>
   </div>
+</section>
+
+
+<section data-v="outcomes">
+  <h1>Business outcomes, 2027 to 2031</h1>
+  <p class="lede">The business side of your life plan, built the way Zlanner builds yours: each outcome is what you want to be true by a year, with four 2027 milestones, a next step, and the business that gets you there. Review it once a month.</p>
+  <div class="road" id="road"></div>
+  <div class="form" id="zlpull"></div>
+  <div class="navrow"><h2 class="sp">Each outcome</h2><button class="btn" type="button" id="addout">Add an outcome</button></div>
+  <div class="cards" id="outlist"></div>
+  <div class="box review" id="review"></div>
 </section>
 
 <section data-v="steps">
@@ -242,9 +328,43 @@ h1 .yr{font-family:var(--disp);font-weight:700}
   <div class="panel mres" id="moneyres"></div>
 </section>
 
+
+<section data-v="sales">
+  <h1>Sales</h1>
+  <p class="lede">Estimates, invoices, customers and what you sell. An estimate turns into an invoice with one tap, and paid invoices count as income on the Reports page.</p>
+  <div class="stats big" id="salestats"></div>
+  <div class="seg" role="group" aria-label="Sales pages" id="salesseg"><button type="button" data-seg="inv" aria-pressed="true">Invoices and estimates</button><button type="button" data-seg="cust" aria-pressed="false">Customers</button><button type="button" data-seg="prod" aria-pressed="false">Products</button></div>
+  <div id="salesbody"></div>
+</section>
+
+<section data-v="spend">
+  <h1>Expenses</h1>
+  <p class="lede">What the business spends, the bills still to pay, and miles driven for work. Mark what is tax deductible so the Reports page can total it.</p>
+  <div class="stats big" id="spendstats"></div>
+  <div class="seg" role="group" aria-label="Expense pages" id="spendseg"><button type="button" data-seg="exp" aria-pressed="true">Expenses and bills</button><button type="button" data-seg="mi" aria-pressed="false">Mileage</button></div>
+  <div id="spendbody"></div>
+</section>
+
+<section data-v="reports">
+  <div class="planhead"><div><h1>Reports</h1><p class="lede">Profit and loss from your paid invoices and paid expenses, month by month. Counted when the money moves. These are planning numbers: check taxes with a tax preparer.</p></div>
+  <label class="pickbiz"><span class="mono">Year</span><select id="repyear"></select></label></div>
+  <div id="repbody"></div>
+</section>
+
+<section data-v="cal">
+  <div class="front calwrap">
+    <div>
+      <div class="month-head"><h1 id="calttl">Calendar</h1><button class="icon" type="button" id="calprev" aria-label="Previous month">‹</button><button class="icon" type="button" id="calnext" aria-label="Next month">›</button></div>
+      <p class="mono muted"><span class="sw" style="background:var(--link)"></span> invoice due &nbsp; <span class="sw" style="background:var(--path)"></span> bill due &nbsp; <span class="sw" style="background:var(--sun)"></span> paid or spent &nbsp; <span class="sw" style="background:var(--hom)"></span> milestone due &nbsp; ★ step target</p>
+      <div class="calgrid" id="calgrid"></div>
+    </div>
+    <div class="panel" id="calday"></div>
+  </div>
+</section>
+
 <section data-v="year">
   <h1>The year at a glance</h1>
-  <p class="lede">Each row is a step; the star is the month you aim to finish it. Filled stars are finished steps. Set the months on the Steps page.</p>
+  <p class="lede">Each row is a step or a business outcome. Stars mark the month you aim to finish; filled stars are done. Set step months on the Steps page and milestones on the Outcomes page.</p>
   <div class="scroll"><div class="ygrid" id="yeargrid"></div></div>
 </section>
 
@@ -260,6 +380,8 @@ h1 .yr{font-family:var(--disp);font-weight:700}
 </section>
 </main>
 <footer><div class="wrap muted">busineZz is part of the Z suite by Studio Constellation. This public page holds no personal details: the businesses, answers and ticks you add live in this browser only.</div></footer>
+
+<div id="printinv" aria-hidden="true"></div>
 <script>
 {
 const KEY='bz27';
@@ -299,11 +421,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 const money=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
 const uid=()=>Math.random().toString(36).slice(2,9);
-function blank(name){return{id:uid(),name:name||'My business',status:'Idea',t:{},a:{},score:{},months:{},costs:{start:[],month:[]},m:{price:'',unit:'',units:'',cash:''}}}
+function blank(name){return{id:uid(),name:name||'My business',status:'Idea',t:{},a:{},score:{},months:{},costs:{start:[],month:[]},m:{price:'',unit:'',units:'',cash:''},inv:[],cust:[],prod:[],exp:[],miles:[],set:{}}}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||!Array.isArray(S.biz)||!S.biz.length){S={biz:[blank('My first business')],sel:0,step:0}}
-S.biz.forEach(b=>{b.t=b.t||{};b.a=b.a||{};b.score=b.score||{};b.months=b.months||{};b.costs=b.costs||{start:[],month:[]};b.m=b.m||{}});
+S.biz.forEach(b=>{b.t=b.t||{};b.a=b.a||{};b.score=b.score||{};b.months=b.months||{};b.costs=b.costs||{start:[],month:[]};b.m=b.m||{};['inv','cust','prod','exp','miles'].forEach(k=>b[k]=b[k]||[]);b.set=b.set||{}});
 if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;
 S.step=Math.min(Math.max(+S.step||0,0),7);
 const B=()=>S.biz.find(b=>b.id===S.cur)||S.biz[0];
@@ -371,7 +493,7 @@ function autoStatus(){const b=B();if(b.status==='Parked')return;const f=stepsFin
  const st=f>=7?'Running':f>=5?'Setting up':f>=2?'Planning':f>=1?'Testing':'Idea';if(STATUS.indexOf(st)>STATUS.indexOf(b.status)||b.status==='Idea')b.status=st}
 
 function renderFront(){
- drawDial();
+ drawDial();if(typeof renderMiniRoad==='function'&&S.out)renderMiniRoad();
  const i=S.step,s=STEPS[i];
  $('#steppanel').innerHTML=`<div class="month-head"><h2><span class="code">${s.code}</span> ${esc(s.name)}</h2>
   <button class="icon" type="button" id="prevstep" aria-label="Previous step">‹</button><button class="icon" type="button" id="nextstep" aria-label="Next step">›</button></div>
@@ -446,16 +568,262 @@ function renderYear(){
  let h=`<div class="yh yl">Step</div>`+MS.map((m,i)=>`<div class="yh${i===cm?' now':''}">${m}</div>`).join('');
  STEPS.forEach((s,i)=>{const mo=b.months[s.id],done=stepPct(b,i)===1;
   h+=`<div class="yl"><span class="sw" style="background:${C[i]}"></span>${i+1} ${esc(s.name)}</div>`+MS.map((m,k)=>`<div class="${k===cm?'now':''}">${mo===k?`<span class="star ${done?'done':'set'}" title="${esc(s.name)}: aim for ${MONTHS[k]}${done?', finished':''}" style="animation-delay:${i*50}ms"></span>`:''}</div>`).join('')});
+
+ if(S.out&&S.out.length){h+=`<div class="yh yl" style="grid-column:1/-1;justify-content:flex-start">Business outcomes: 2027 milestones</div>`;
+  S.out.filter(o=>o.q.some(Boolean)).forEach((o,i)=>{h+=`<div class="yl"><span class="sw" style="background:var(--sun)"></span>${esc((o.t||'Outcome').slice(0,26))}</div>`+MS.map((m,k)=>{const qi=[2,5,8,11].indexOf(k);return`<div class="${k===cm?'now':''}">${qi>=0&&o.q[qi]?`<span class="star ${o.qd[qi]?'done':'set'}" title="${esc(o.q[qi])}, due ${QDUE[qi]}"></span>`:''}</div>`}).join('')})}
  $('#yeargrid').innerHTML=h;
 }
-function renderAll(focusId){renderPick();renderFront();renderSteps();renderBiz();renderPlan();renderMoney();renderYear();if(focusId){const el=document.getElementById(focusId);el?.focus({preventScroll:true})}}
+function renderAll(focusId){renderPick();renderFront();renderSteps();renderBiz();renderPlan();renderMoney();renderYear();editInv=null;const v=(location.hash||'#front').slice(1);if(v==='sales')renderSales();if(v==='spend')renderSpend();if(v==='reports')renderReports();if(v==='cal')renderCal();if(v==='outcomes')renderOutcomes();if(focusId){const el=document.getElementById(focusId);el?.focus({preventScroll:true})}}
+
+/* ---------- books: sales, expenses, reports, calendar ---------- */
+const CATS=['Supplies','Materials','Software','Marketing','Shipping','Fees','Rent','Utilities','Travel','Meals','Equipment','Education','Other'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return MS[m-1]+' '+d+', '+y};
+const invTotal=v=>(v.items||[]).reduce((s,l)=>s+num(l.q||1)*num(l.p),0);
+const late=v=>v.kind==='Invoice'&&v.status==='Sent'&&v.due&&v.due<today();
+let salesSeg='inv',spendSeg='exp',editInv=null,calM=null,calSel=null;
+function segWire(id,get,set,render){document.querySelectorAll('#'+id+' [data-seg]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.seg===get());x.onclick=()=>{set(x.dataset.seg);render()}})}
+function stats(el,arr){$(el).innerHTML=arr.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}
+
+function renderSales(){
+ const b=B(),yr=String(new Date().getFullYear());
+ const owed=b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Sent').reduce((s,v)=>s+invTotal(v),0);
+ const paidY=b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Paid'&&(v.paid||'').startsWith(yr)).reduce((s,v)=>s+invTotal(v),0);
+ const est=b.inv.filter(v=>v.kind==='Estimate'&&v.status!=='Paid').length;
+ stats('#salestats',[[money(owed),'owed to you'],[money(paidY),'paid in '+yr],[b.inv.filter(late).length,'invoices past due'],[est,'open estimates']]);
+ segWire('salesseg',()=>salesSeg,v=>{salesSeg=v;editInv=null},renderSales);
+ const el=$('#salesbody');
+ if(salesSeg==='inv'){
+  const v=editInv;
+  let h=v?invForm(v):`<p><button class="btn" type="button" id="newinv">New invoice</button> <button class="btn ghost" type="button" id="newest">New estimate</button></p>`;
+  const rows=[...b.inv].sort((a,c)=>(c.date||'').localeCompare(a.date||''));
+  h+=`<div class="list">`+(rows.length?rows.map((x,k)=>{const st=late(x)?'late':x.status.toLowerCase();
+   return`<div class="li" style="animation-delay:${k*30}ms"><div><b>${esc(x.kind)} ${esc(x.no)} · ${esc(x.customer||'No customer')}</b><small>${fdate(x.date)}${x.due&&x.kind==='Invoice'?' · due '+fdate(x.due):''}</small></div>
+    <div><span class="pill ${st}">${late(x)?'Past due':x.kind==='Estimate'&&x.status==='Paid'?'Accepted':esc(x.status)}</span></div><div class="amt">${money(invTotal(x))}</div>
+    <div class="acts">${x.kind==='Invoice'&&x.status!=='Paid'?`<button class="btn sm" type="button" data-ipaid="${x.id}">Mark paid</button>`:''}${x.status==='Draft'?`<button class="btn ghost sm" type="button" data-isent="${x.id}">Mark sent</button>`:''}${x.kind==='Estimate'?`<button class="btn ghost sm" type="button" data-iconv="${x.id}">Make it an invoice</button>`:''}<button class="btn ghost sm" type="button" data-iedit="${x.id}">Edit</button><button class="btn ghost sm" type="button" data-iprint="${x.id}">Print</button><button class="btn warn sm" type="button" data-idel="${x.id}">Delete</button></div></div>`}).join(''):`<p class="empty">No invoices or estimates yet.</p>`)+`</div>`;
+  el.innerHTML=h;
+  const nb=n=>{const ks=b.inv.filter(x=>x.kind===n).length+1;return(n==='Invoice'?'INV-':'EST-')+String(ks).padStart(3,'0')};
+  $('#newinv')&&($('#newinv').onclick=()=>{editInv={id:uid(),kind:'Invoice',no:nb('Invoice'),date:today(),due:'',customer:'',items:[{d:'',q:1,p:''}],note:'',status:'Draft',isNew:true};renderSales()});
+  $('#newest')&&($('#newest').onclick=()=>{editInv={id:uid(),kind:'Estimate',no:nb('Estimate'),date:today(),due:'',customer:'',items:[{d:'',q:1,p:''}],note:'',status:'Draft',isNew:true};renderSales()});
+  if(v)wireInvForm();
+  const find=id=>b.inv.find(x=>x.id===id);
+  el.querySelectorAll('[data-ipaid]').forEach(x=>x.onclick=()=>{const i=find(x.dataset.ipaid);i.status='Paid';i.paid=today();save();renderSales()});
+  el.querySelectorAll('[data-isent]').forEach(x=>x.onclick=()=>{find(x.dataset.isent).status='Sent';save();renderSales()});
+  el.querySelectorAll('[data-iconv]').forEach(x=>x.onclick=()=>{const e=find(x.dataset.iconv);e.status='Paid';const n={...JSON.parse(JSON.stringify(e)),id:uid(),kind:'Invoice',no:nb('Invoice'),date:today(),status:'Draft',from:e.no};delete n.paid;b.inv.push(n);save();renderSales()});
+  el.querySelectorAll('[data-iedit]').forEach(x=>x.onclick=()=>{editInv=JSON.parse(JSON.stringify(find(x.dataset.iedit)));renderSales();window.scrollTo(0,0)});
+  el.querySelectorAll('[data-iprint]').forEach(x=>x.onclick=()=>printInv(find(x.dataset.iprint)));
+  el.querySelectorAll('[data-idel]').forEach(x=>x.onclick=()=>{const i=find(x.dataset.idel);if(!confirm(`Delete ${i.kind.toLowerCase()} ${i.no}?`))return;b.inv=b.inv.filter(y=>y!==i);save();renderSales()});
+ }else if(salesSeg==='cust'){
+  el.innerHTML=`<form class="form" id="custf"><h2>Add a customer</h2><div class="fgrid"><div><label class="flabel" for="c-n">Name</label><input type="text" id="c-n" required maxlength="80"></div><div><label class="flabel" for="c-c">How to reach them</label><input type="text" id="c-c" maxlength="120"></div><div><label class="flabel" for="c-o">Note</label><input type="text" id="c-o" maxlength="160"></div></div><p><button class="btn" type="submit">Add customer</button></p></form>
+   <div class="list">${b.cust.length?b.cust.map(c=>{const tot=b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Paid'&&v.customer===c.name).reduce((s,v)=>s+invTotal(v),0);
+    return`<div class="li"><div><b>${esc(c.name)}</b><small>${esc(c.contact||'')}${c.note?' · '+esc(c.note):''}</small></div><div><small>${b.inv.filter(v=>v.customer===c.name).length} invoices and estimates</small></div><div class="amt">${money(tot)} paid</div><div class="acts"><button class="btn warn sm" type="button" data-cdel="${c.id}">Remove</button></div></div>`}).join(''):'<p class="empty">No customers yet. Customers you type on an invoice show up here too.</p>'}</div>`;
+  $('#custf').onsubmit=e=>{e.preventDefault();const n=$('#c-n').value.trim();if(!n)return;b.cust.push({id:uid(),name:n,contact:$('#c-c').value.trim(),note:$('#c-o').value.trim()});save();renderSales()};
+  el.querySelectorAll('[data-cdel]').forEach(x=>x.onclick=()=>{b.cust=b.cust.filter(c=>c.id!==x.dataset.cdel);save();renderSales()});
+ }else{
+  el.innerHTML=`<form class="form" id="prodf"><h2>Add a product or service</h2><div class="fgrid"><div><label class="flabel" for="p-n">Name</label><input type="text" id="p-n" required maxlength="80"></div><div><label class="flabel" for="p-p">Price ($)</label><input type="text" inputmode="decimal" id="p-p"></div><div><label class="flabel" for="p-c">Cost to make ($)</label><input type="text" inputmode="decimal" id="p-c"></div><div><label class="flabel" for="p-s">In stock</label><input type="text" inputmode="numeric" id="p-s" placeholder="Leave blank for a service"></div><div><label class="flabel" for="p-l">Restock when below</label><input type="text" inputmode="numeric" id="p-l"></div></div><p><button class="btn" type="submit">Add it</button></p></form>
+   <div class="list">${b.prod.length?b.prod.map(p=>{const m=num(p.price)-num(p.cost),low=p.stock!==''&&p.low!==''&&num(p.stock)<num(p.low);
+    return`<div class="li"><div><b>${esc(p.name)} ${low?'<span class="pill late">Restock</span>':''}</b><small>Costs ${money(num(p.cost))} · earns ${money(m)} each${num(p.price)?' ('+Math.round(m/num(p.price)*100)+'%)':''}</small></div><div><label class="mono">In stock <input type="text" inputmode="numeric" value="${esc(p.stock)}" data-pstock="${p.id}" aria-label="In stock for ${esc(p.name)}" style="width:80px"></label></div><div class="amt">${money(num(p.price))}</div><div class="acts"><button class="btn warn sm" type="button" data-pdel="${p.id}">Remove</button></div></div>`}).join(''):'<p class="empty">Nothing listed yet. Add what you sell, with what it costs you, to see what each one earns.</p>'}</div>`;
+  $('#prodf').onsubmit=e=>{e.preventDefault();const n=$('#p-n').value.trim();if(!n)return;b.prod.push({id:uid(),name:n,price:$('#p-p').value,cost:$('#p-c').value,stock:$('#p-s').value.trim(),low:$('#p-l').value.trim()});save();renderSales()};
+  el.querySelectorAll('[data-pstock]').forEach(x=>x.onchange=()=>{b.prod.find(p=>p.id===x.dataset.pstock).stock=x.value.trim();save();renderSales()});
+  el.querySelectorAll('[data-pdel]').forEach(x=>x.onclick=()=>{b.prod=b.prod.filter(p=>p.id!==x.dataset.pdel);save();renderSales()});
+ }
+}
+function invForm(v){const b=B();
+ return`<form class="form" id="invf"><h2>${v.isNew?'New':'Edit'} ${v.kind.toLowerCase()} ${esc(v.no)}</h2><div class="fgrid">
+  <div><label class="flabel" for="i-c">Customer</label><input type="text" id="i-c" list="custlist" value="${esc(v.customer)}" maxlength="80"><datalist id="custlist">${b.cust.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist></div>
+  <div><label class="flabel" for="i-d">Date</label><input type="date" id="i-d" value="${esc(v.date)}"></div>
+  ${v.kind==='Invoice'?`<div><label class="flabel" for="i-u">Due</label><input type="date" id="i-u" value="${esc(v.due)}"></div>`:''}
+  <div><label class="flabel" for="i-s">Status</label><select id="i-s">${(v.kind==='Invoice'?['Draft','Sent','Paid']:['Draft','Sent']).map(s=>`<option${s===v.status?' selected':''}>${s}</option>`).join('')}</select></div></div>
+  <p class="flabel">Lines</p><div id="ilines">${v.items.map((l,i)=>`<div class="lrow"><input type="text" aria-label="What it is" placeholder="What it is" list="prodlist" value="${esc(l.d)}" data-ld="${i}"><input type="text" inputmode="decimal" aria-label="How many" value="${esc(l.q)}" data-lq="${i}"><input type="text" inputmode="decimal" aria-label="Price each in dollars" placeholder="$ each" value="${esc(l.p)}" data-lp="${i}"><button class="x" type="button" data-lx="${i}" aria-label="Remove this line">×</button></div>`).join('')}</div>
+  <datalist id="prodlist">${b.prod.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>
+  <p><button class="btn ghost sm" type="button" id="iaddl">Add a line</button></p>
+  <label class="flabel" for="i-n">Note on the ${v.kind.toLowerCase()}</label><textarea id="i-n" rows="2">${esc(v.note)}</textarea>
+  <p class="csum" id="itot">Total ${money(invTotal(v))}</p>
+  <div class="navrow"><button class="btn" type="submit">Save ${v.kind.toLowerCase()}</button><button class="btn ghost" type="button" id="icancel">Cancel</button></div></form>`}
+function wireInvForm(){const v=editInv,f=$('#invf'),b=B();
+ const pull=()=>{v.customer=$('#i-c').value.trim();v.date=$('#i-d').value;if($('#i-u'))v.due=$('#i-u').value;v.status=$('#i-s').value;v.note=$('#i-n').value;
+  f.querySelectorAll('[data-ld]').forEach(x=>v.items[x.dataset.ld].d=x.value);f.querySelectorAll('[data-lq]').forEach(x=>v.items[x.dataset.lq].q=x.value);f.querySelectorAll('[data-lp]').forEach(x=>v.items[x.dataset.lp].p=x.value)};
+ f.addEventListener('input',e=>{pull();if(e.target.dataset.ld!==undefined){const p=b.prod.find(p=>p.name===e.target.value);const pe=f.querySelector(`[data-lp="${e.target.dataset.ld}"]`);if(p&&!pe.value){pe.value=p.price;pull()}}$('#itot').textContent='Total '+money(invTotal(v))});
+ $('#iaddl').onclick=()=>{pull();v.items.push({d:'',q:1,p:''});renderSales()};
+ f.querySelectorAll('[data-lx]').forEach(x=>x.onclick=()=>{pull();v.items.splice(+x.dataset.lx,1);if(!v.items.length)v.items.push({d:'',q:1,p:''});renderSales()});
+ $('#icancel').onclick=()=>{editInv=null;renderSales()};
+ f.onsubmit=e=>{e.preventDefault();pull();v.items=v.items.filter(l=>l.d||num(l.p));if(!v.items.length)v.items=[{d:'',q:1,p:''}];
+  if(v.status==='Paid'&&!v.paid)v.paid=today();if(v.status!=='Paid')delete v.paid;
+  if(v.customer&&!b.cust.find(c=>c.name===v.customer))b.cust.push({id:uid(),name:v.customer,contact:'',note:''});
+  const isNew=v.isNew;delete v.isNew;const i=b.inv.findIndex(x=>x.id===v.id);if(i>=0)b.inv[i]=v;else b.inv.push(v);editInv=null;save();renderSales();if(isNew)$('#save').textContent='Saved '+v.kind.toLowerCase()+' '+v.no}}
+function printInv(v){const b=B(),a=b.a;
+ $('#printinv').innerHTML=`<div class="inv"><div class="ih"><div><h1>${esc(a.brandname||a.name||b.name)}</h1></div><div style="text-align:right"><b>${esc(v.kind)} ${esc(v.no)}</b><br>${fdate(v.date)}${v.due&&v.kind==='Invoice'?'<br>Due '+fdate(v.due):''}</div></div>
+  <p><b>For:</b> ${esc(v.customer||'')}</p><table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Each</th><th class="r">Amount</th></tr></thead><tbody>${v.items.map(l=>`<tr><td>${esc(l.d)}</td><td class="r">${esc(l.q)}</td><td class="r">${money(num(l.p))}</td><td class="r">${money(num(l.q||1)*num(l.p))}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><th colspan="3" class="r">Total</th><th class="r">${money(invTotal(v))}</th></tr></tfoot></table>${v.note?`<p>${esc(v.note)}</p>`:''}</div>`;
+ document.body.classList.add('printing-inv');window.print();setTimeout(()=>document.body.classList.remove('printing-inv'),500)}
+
+function renderSpend(){
+ const b=B(),yr=String(new Date().getFullYear());
+ const spent=b.exp.filter(e=>e.status==='Paid'&&(e.date||'').startsWith(yr)).reduce((s,e)=>s+num(e.amount),0);
+ const unpaid=b.exp.filter(e=>e.status==='Unpaid');
+ const ded=b.exp.filter(e=>e.status==='Paid'&&e.deduct&&(e.date||'').startsWith(yr)).reduce((s,e)=>s+num(e.amount),0);
+ const miles=b.miles.filter(m=>(m.date||'').startsWith(yr)).reduce((s,m)=>s+num(m.mi),0);
+ stats('#spendstats',[[money(spent),'spent in '+yr],[money(unpaid.reduce((s,e)=>s+num(e.amount),0)),unpaid.length+' bills to pay'],[money(ded),'marked deductible'],[miles.toLocaleString('en-US'),'work miles in '+yr]]);
+ segWire('spendseg',()=>spendSeg,v=>spendSeg=v,renderSpend);
+ const el=$('#spendbody'),vendors=[...new Set(b.exp.map(e=>e.vendor).filter(Boolean))];
+ if(spendSeg==='exp'){
+  el.innerHTML=`<form class="form" id="expf"><h2>Add an expense or bill</h2><div class="fgrid">
+   <div><label class="flabel" for="e-d">Date</label><input type="date" id="e-d" value="${today()}"></div>
+   <div><label class="flabel" for="e-v">Paid to</label><input type="text" id="e-v" list="vendlist" maxlength="80"><datalist id="vendlist">${vendors.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></div>
+   <div><label class="flabel" for="e-c">Category</label><select id="e-c">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+   <div><label class="flabel" for="e-a">Amount ($)</label><input type="text" inputmode="decimal" id="e-a" required></div>
+   <div><label class="flabel" for="e-s">Paid yet?</label><select id="e-s"><option value="Paid">Paid</option><option value="Unpaid">Not yet, it's a bill</option></select></div>
+   <div><label class="flabel" for="e-u">Bill due</label><input type="date" id="e-u"></div></div>
+   <label class="check"><input type="checkbox" id="e-x" checked> Tax deductible business expense</label>
+   <label class="flabel" for="e-n">Note</label><input type="text" id="e-n" maxlength="160">
+   <p><button class="btn" type="submit">Add it</button></p></form>
+   <div class="list">${b.exp.length?[...b.exp].sort((a,c)=>(c.date||'').localeCompare(a.date||'')).map((e,k)=>{const lateB=e.status==='Unpaid'&&e.due&&e.due<today();
+    return`<div class="li" style="animation-delay:${k*30}ms"><div><b>${esc(e.vendor||'No payee')} · ${esc(e.cat)}</b><small>${fdate(e.date)}${e.status==='Unpaid'&&e.due?' · due '+fdate(e.due):''}${e.deduct?' · deductible':''}${e.note?' · '+esc(e.note):''}</small></div>
+     <div><span class="pill ${e.status==='Paid'?'paid':'unpaid'}">${e.status==='Paid'?'Paid':lateB?'Past due':'To pay'}</span></div><div class="amt">${money(num(e.amount))}</div>
+     <div class="acts">${e.status==='Unpaid'?`<button class="btn sm" type="button" data-epaid="${e.id}">Mark paid</button>`:''}<button class="btn warn sm" type="button" data-edel="${e.id}">Delete</button></div></div>`}).join(''):'<p class="empty">No expenses yet.</p>'}</div>`;
+  $('#expf').onsubmit=e=>{e.preventDefault();const amt=$('#e-a').value;if(!num(amt))return;const st=$('#e-s').value;
+   b.exp.push({id:uid(),date:$('#e-d').value||today(),vendor:$('#e-v').value.trim(),cat:$('#e-c').value,amount:amt,status:st,due:st==='Unpaid'?$('#e-u').value:'',deduct:$('#e-x').checked,note:$('#e-n').value.trim()});save();renderSpend()};
+  el.querySelectorAll('[data-epaid]').forEach(x=>x.onclick=()=>{const e=b.exp.find(y=>y.id===x.dataset.epaid);e.status='Paid';e.date=today();save();renderSpend()});
+  el.querySelectorAll('[data-edel]').forEach(x=>x.onclick=()=>{if(!confirm('Delete this expense?'))return;b.exp=b.exp.filter(y=>y.id!==x.dataset.edel);save();renderSpend()});
+ }else{
+  const rate=num(b.set.rate),tot=b.miles.reduce((s,m)=>s+num(m.mi),0);
+  el.innerHTML=`<form class="form" id="mif"><h2>Log a work drive</h2><div class="fgrid"><div><label class="flabel" for="mi-d">Date</label><input type="date" id="mi-d" value="${today()}"></div><div><label class="flabel" for="mi-m">Miles</label><input type="text" inputmode="decimal" id="mi-m" required></div><div><label class="flabel" for="mi-w">Why</label><input type="text" id="mi-w" maxlength="120" placeholder="Supply run, client visit"></div></div><p><button class="btn" type="submit">Log it</button></p></form>
+   <div class="box" style="margin-bottom:16px"><label class="flabel" for="mi-r">Rate per mile you use ($)</label><input type="text" inputmode="decimal" id="mi-r" value="${esc(b.set.rate||'')}" placeholder="Look up this year's IRS rate" style="max-width:260px"><p class="csum">${tot.toLocaleString('en-US')} miles${rate?' · about '+money(tot*rate):''}</p></div>
+   <div class="list">${b.miles.length?[...b.miles].sort((a,c)=>(c.date||'').localeCompare(a.date||'')).map(m=>`<div class="li"><div><b>${esc(m.why||'Work drive')}</b><small>${fdate(m.date)}</small></div><div></div><div class="amt">${esc(m.mi)} mi</div><div class="acts"><button class="btn warn sm" type="button" data-mdel="${m.id}">Delete</button></div></div>`).join(''):'<p class="empty">No drives logged yet.</p>'}</div>`;
+  $('#mif').onsubmit=e=>{e.preventDefault();const mi=$('#mi-m').value;if(!num(mi))return;b.miles.push({id:uid(),date:$('#mi-d').value||today(),mi,why:$('#mi-w').value.trim()});save();renderSpend()};
+  $('#mi-r').onchange=()=>{b.set.rate=$('#mi-r').value.trim();save();renderSpend()};
+  el.querySelectorAll('[data-mdel]').forEach(x=>x.onclick=()=>{b.miles=b.miles.filter(m=>m.id!==x.dataset.mdel);save();renderSpend()});
+ }
+}
+
+function renderReports(){
+ const b=B(),ys=new Set([new Date().getFullYear(),2027]);b.inv.forEach(v=>v.paid&&ys.add(+v.paid.slice(0,4)));b.exp.forEach(e=>e.date&&ys.add(+e.date.slice(0,4)));
+ const sel=$('#repyear'),cur=+(sel.value||S.repYear||new Date().getFullYear());
+ sel.innerHTML=[...ys].sort().map(y=>`<option${y===cur?' selected':''}>${y}</option>`).join('');
+ sel.onchange=()=>{S.repYear=+sel.value;save();renderReports()};
+ const Y=String(cur),inc=Array(12).fill(0),out=Array(12).fill(0),cat={};
+ b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Paid'&&(v.paid||'').startsWith(Y)).forEach(v=>inc[+v.paid.slice(5,7)-1]+=invTotal(v));
+ b.exp.filter(e=>e.status==='Paid'&&(e.date||'').startsWith(Y)).forEach(e=>{out[+e.date.slice(5,7)-1]+=num(e.amount);cat[e.cat]=(cat[e.cat]||0)+num(e.amount)});
+ const I=inc.reduce((a,c)=>a+c,0),O=out.reduce((a,c)=>a+c,0),miles=b.miles.filter(m=>(m.date||'').startsWith(Y)).reduce((s,m)=>s+num(m.mi),0),mded=miles*num(b.set.rate);
+ const ded=b.exp.filter(e=>e.status==='Paid'&&e.deduct&&(e.date||'').startsWith(Y)).reduce((s,e)=>s+num(e.amount),0);
+ const owed=b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Sent').reduce((s,v)=>s+invTotal(v),0),owe=b.exp.filter(e=>e.status==='Unpaid').reduce((s,e)=>s+num(e.amount),0);
+ const taxRate=num(b.set.tax);const taxable=Math.max(0,I-ded-mded);
+ const W=720,H=220,pad=24,max=Math.max(1,...inc,...out),bw=(W-pad*2)/12;
+ let svg=`<svg viewBox="0 0 ${W} ${H+26}" role="img" aria-label="Money in and money out each month of ${Y}"><line x1="${pad}" x2="${W-pad}" y1="${H}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ for(let i=0;i<12;i++){const x=pad+i*bw,hi=inc[i]/max*(H-12),ho=out[i]/max*(H-12),w=(bw-14)/2;
+  svg+=`<rect class="bar" x="${x+5}" y="${H-hi}" width="${w}" height="${Math.max(hi,0.5)}" rx="4" fill="var(--sun)" stroke="var(--ink)" stroke-width="1" style="animation-delay:${i*40}ms"><title>${MS[i]} in: ${money(inc[i])}</title></rect><rect class="bar" x="${x+7+w}" y="${H-ho}" width="${w}" height="${Math.max(ho,0.5)}" rx="4" fill="var(--path)" stroke="var(--ink)" stroke-width="1" style="animation-delay:${i*40+20}ms"><title>${MS[i]} out: ${money(out[i])}</title></rect><text x="${x+bw/2}" y="${H+18}" text-anchor="middle">${MS[i]}</text>`}
+ svg+='</svg>';
+ const cats=Object.entries(cat).sort((a,c)=>c[1]-a[1]),cmax=Math.max(1,...cats.map(c=>c[1]));
+ $('#repbody').innerHTML=`<div class="stats big"><div class="stat"><b>${money(I)}</b><span>money in</span></div><div class="stat"><b>${money(O)}</b><span>money out</span></div><div class="stat"><b>${money(I-O)}</b><span>${I-O>=0?'profit':'loss'} in ${Y}</span></div><div class="stat"><b>${money(owed)}</b><span>owed to you now</span></div><div class="stat"><b>${money(owe)}</b><span>bills to pay now</span></div></div>
+  <div class="box chart"><h2>Money in and out, ${Y}</h2><p class="mono muted"><span class="sw" style="background:var(--sun)"></span> in &nbsp; <span class="sw" style="background:var(--path)"></span> out</p>${svg}</div>
+  <div class="rgrid"><div class="box"><h2>Profit and loss</h2><table class="pl"><tr><td>Paid invoices</td><td>${money(I)}</td></tr><tr><td>Paid expenses</td><td>-${money(O).replace('-','')}</td></tr><tr class="tot"><td>Profit</td><td>${money(I-O)}</td></tr></table>
+   <h2 style="margin-top:18px">Tax planning</h2><table class="pl"><tr><td>Deductible expenses</td><td>${money(ded)}</td></tr><tr><td>Mileage (${miles.toLocaleString('en-US')} mi)</td><td>${num(b.set.rate)?money(mded):'set a rate'}</td></tr><tr><td>Left after deductions</td><td>${money(taxable)}</td></tr>
+   <tr class="tot"><td>Set aside at <input type="text" inputmode="decimal" id="taxr" value="${esc(b.set.tax||'')}" placeholder="%" style="width:70px;display:inline-block;padding:4px 8px" aria-label="Percent to set aside for taxes">%</td><td>${taxRate?money(taxable*taxRate/100):'–'}</td></tr></table>
+   <p class="muted" style="font-size:14px">A rough set-aside to plan with, not a tax bill. Ask a tax preparer what rate fits you.</p></div>
+  <div class="box"><h2>Where the money went</h2>${cats.length?cats.map(([c,v],k)=>`<div class="hbar"><span>${esc(c)}</span><i style="width:${v/cmax*100}%;animation-delay:${k*60}ms"></i><span>${money(v)}</span></div>`).join(''):'<p class="empty">No paid expenses in '+Y+'.</p>'}
+   <p style="margin-top:16px"><button class="btn ghost sm" type="button" id="csvdl">Download ${Y} as a spreadsheet (CSV)</button></p></div></div>`;
+ $('#taxr').onchange=()=>{b.set.tax=$('#taxr').value.trim();save();renderReports()};
+ $('#csvdl').onclick=()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const rows=[['Date','Type','Who','Category','Amount','Deductible']];
+  b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Paid'&&(v.paid||'').startsWith(Y)).forEach(v=>rows.push([v.paid,'Income '+v.no,v.customer,'Sales',invTotal(v).toFixed(2),'']));
+  b.exp.filter(e=>e.status==='Paid'&&(e.date||'').startsWith(Y)).forEach(e=>rows.push([e.date,'Expense',e.vendor,e.cat,(-num(e.amount)).toFixed(2),e.deduct?'yes':'no']));
+  const blob=new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`businezz-${Y}.csv`;document.body.appendChild(a);a.click();a.remove()};
+}
+
+function calItems(b,iso){const it=[];
+ b.inv.forEach(v=>{if(v.kind==='Invoice'&&v.status!=='Paid'&&v.due===iso)it.push({c:'var(--link)',t:`${v.no} due from ${v.customer||'a customer'}: ${money(invTotal(v))}`});if(v.paid===iso)it.push({c:'var(--sun)',t:`${v.no} paid: ${money(invTotal(v))}`})});
+ b.exp.forEach(e=>{if(e.status==='Unpaid'&&e.due===iso)it.push({c:'var(--path)',t:`Bill due to ${e.vendor||'a payee'}: ${money(num(e.amount))}`});if(e.status==='Paid'&&e.date===iso)it.push({c:'var(--sun)',t:`Spent at ${e.vendor||'a payee'}: ${money(num(e.amount))}`})});
+ (S.out||[]).forEach(o=>o.q.forEach((q,i)=>{if(q&&QISO[i]===iso&&!o.qd[i])it.push({c:'var(--hom)',t:`Milestone due: ${q}`})}));
+ return it}
+function renderCal(){
+ const b=B(),now=new Date();if(!calM)calM=[now.getFullYear(),now.getMonth()];const[y,m]=calM;
+ $('#calttl').textContent=MONTHS[m]+' '+y;
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),tIso=today();
+ const targets=STEPS.filter(s=>y===2027&&b.months[s.id]===m);
+ let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dh">${d}</div>`).join('');
+ for(let i=0;i<first;i++)h+=`<button type="button" class="out" disabled aria-hidden="true"></button>`;
+ for(let d=1;d<=days;d++){const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,it=calItems(b,iso),last=d===days&&targets.length;
+  h+=`<button type="button" data-day="${iso}" class="${iso===tIso?'today ':''}${iso===calSel?'sel':''}" aria-label="${MONTHS[m]} ${d}: ${it.length+(last?targets.length:0)} items"><span class="n">${d}</span><span class="dots">${it.map((x,k)=>`<i style="background:${x.c};animation-delay:${k*50}ms"></i>`).join('')}</span>${last?`<span class="st">★ ${targets.length} step${targets.length>1?'s':''}</span>`:''}</button>`}
+ $('#calgrid').innerHTML=h;
+ $('#calgrid').querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{calSel=x.dataset.day;renderCal()});
+ const sd=calSel&&calSel.startsWith(`${y}-${String(m+1).padStart(2,'0')}`)?calSel:null;
+ let p;
+ if(sd){const it=calItems(b,sd),d=+sd.slice(8),last=d===days;
+  p=`<h2>${fdate(sd)}</h2>`+(it.length||(last&&targets.length)?`<ul class="ticks">${it.map(x=>`<li><span class="sw" style="background:${x.c};margin-top:6px"></span><span class="tx">${esc(x.t)}</span></li>`).join('')}${last?targets.map(s=>`<li><span class="sw" style="background:var(--link);margin-top:6px"></span><span class="tx">Aim to finish step ${STEPS.indexOf(s)+1}: ${esc(s.name)}</span></li>`).join(''):''}</ul>`:`<p class="muted">Nothing on this day.</p>`);
+ }else{
+  const due=[];for(let d=1;d<=days;d++){const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;calItems(b,iso).filter(x=>x.c!=='var(--sun)').forEach(x=>due.push([iso,x]))}
+  p=`<h2>${MONTHS[m]} at a glance</h2><div class="stats"><div class="stat"><b>${due.length}</b><span>payments due</span></div><div class="stat"><b>${targets.length}</b><span>steps to finish</span></div></div>`+(due.length?`<ul class="ticks">${due.map(([iso,x])=>`<li><span class="sw" style="background:${x.c};margin-top:6px"></span><span class="tx">${esc(x.t)}<small>${fdate(iso)}</small></span></li>`).join('')}</ul>`:'<p class="muted">Nothing due this month. Tap a day to see what happened on it.</p>')+(targets.length?`<p class="mono">Steps aimed for ${MONTHS[m]}: ${targets.map(s=>esc(s.name)).join(', ')}</p>`:'');
+ }
+ $('#calday').innerHTML=p;
+}
+$('#calprev').onclick=()=>{let[y,m]=calM;m--;if(m<0){m=11;y--}calM=[y,m];calSel=null;renderCal()};
+$('#calnext').onclick=()=>{let[y,m]=calM;m++;if(m>11){m=0;y++}calM=[y,m];calSel=null;renderCal()};
+
+/* ---------- business outcomes: the life plan side ---------- */
+const QDUE=['Mar 31','Jun 30','Sep 30','Dec 31'],QISO=['2027-03-31','2027-06-30','2027-09-30','2027-12-31'];
+const RVQ=[['moved','Which milestone moved this month?'],['stuck','What is stuck, and what would unstick it?'],['money','What do the numbers say about next month?'],['next','The one step for next month']];
+function sampleOutcomes(){return[
+ {id:'o1',y:2027,t:'One business idea tested and set up',biz:'',q:['Idea scored and tested with real people','One-page plan finished','Business set up and books open','First paying customer'],qd:[0,0,0,0],next:'Score your top idea on the Test step',done:false,sample:true},
+ {id:'o2',y:2029,t:'A business that sells my work with steady profit',biz:'',q:['','','',''],qd:[0,0,0,0],next:'',done:false,sample:true},
+ {id:'o3',y:2031,t:'A client list and a business I can grow',biz:'',q:['','','',''],qd:[0,0,0,0],next:'',done:false,sample:true}]}
+if(!Array.isArray(S.out))S.out=sampleOutcomes();
+S.rv=S.rv||{};
+const outPct=o=>o.done?1:o.qd.filter(Boolean).length/4;
+function renderMiniRoad(){const by=y=>S.out.filter(o=>o.y===y);
+ $('#miniroad').innerHTML=[2027,2029,2031].map((y,k)=>`${k?'<i></i>':''}<span><b>${y}</b> ${by(y).filter(o=>o.done).length}/${by(y).length} outcomes</span>`).join('')+'<span>· your business road</span>'}
+function renderOutcomes(){
+ renderMiniRoad();
+ $('#road').innerHTML=[2027,2029,2031].map(y=>{const os=S.out.filter(o=>o.y===y);
+  return`<div class="yr"><p class="mono">By the end of</p><h3>${y}</h3>${os.length?`<ul>${os.map(o=>`<li class="${o.done?'done':''}">${esc(o.t||'Untitled outcome')}</li>`).join('')}</ul>`:'<p class="muted">No outcome yet.</p>'}</div>`}).join('');
+ // pull from Zlanner (same site, same browser)
+ let zl=null;try{zl=JSON.parse(localStorage.getItem('zl27-plan')||'null')}catch(e){}
+ const cand=[];if(zl){(zl.HZ||[]).forEach(h=>cand.push({k:'hz-'+h.id,y:+h.y||2029,t:h.t}));(zl.G||[]).filter(g=>['car','cre','mny'].includes(g.a)).forEach(g=>cand.push({k:'g-'+g.id,y:2027,t:g.t,q:(g.q||[]).map(x=>Array.isArray(x)?x[0]:x).slice(0,4),next:Array.isArray(g.f)?g.f[0]:''}))}
+ const have=new Set(S.out.map(o=>o.from).filter(Boolean)),left=cand.filter(c=>!have.has(c.k));
+ $('#zlpull').innerHTML=zl?(left.length?`<h2>Bring in outcomes from Zlanner</h2><p class="muted">Your Zlanner plan is in this browser. Tick the outcomes that are business outcomes and they join your road here. Nothing leaves this browser.</p><ul class="pulllist">${left.map(c=>`<li><label class="check" style="margin:0"><input type="checkbox" data-zl="${esc(c.k)}"> <span><span class="mono">${c.y}</span> ${esc(c.t)}</span></label></li>`).join('')}</ul><button class="btn" type="button" id="zlgo">Add the ticked outcomes</button>`
+   :`<p class="muted" style="margin:0">Every business outcome you picked from Zlanner is on your road.</p>`)
+  :`<h2>Linked with Zlanner</h2><p class="muted" style="margin:0">Open Zlanner in this browser and load your private file there. Then come back, and you can pick which of your Zlanner outcomes are business outcomes.</p>`;
+ if($('#zlgo'))$('#zlgo').onclick=()=>{const picks=[...document.querySelectorAll('[data-zl]:checked')].map(x=>x.dataset.zl);if(!picks.length)return;
+  S.out=S.out.filter(o=>!o.sample||o.from);
+  picks.forEach(k=>{const c=cand.find(x=>x.k===k);const q=(c.q||[]).concat(['','','','']).slice(0,4);S.out.push({id:uid(),y:c.y,t:c.t,biz:'',q,qd:[0,0,0,0],next:c.next||'',done:false,from:k})});save();renderOutcomes()};
+ // cards
+ const opts=id=>`<option value="">No business linked</option>`+S.biz.map(b=>`<option value="${b.id}"${b.id===id?' selected':''}>${esc(b.a.name||b.name)}</option>`).join('');
+ $('#outlist').innerHTML=[...S.out].sort((a,c)=>a.y-c.y).map((o,k)=>{const lb=S.biz.find(b=>b.id===o.biz);
+  return`<article class="card ocard" style="--c:${['var(--sun)','var(--link)','var(--path)'][[2027,2029,2031].indexOf(o.y)]||'var(--ink)'}" data-oid="${o.id}">
+   <div class="meta"><span class="yrtag">${o.y}</span>${o.from?'<span class="from">from Zlanner</span>':''}${o.sample?'<span class="from">sample, change it</span>':''}</div>
+   <label class="flabel" for="ot-${o.id}">What you want to be true</label><input class="ot" type="text" id="ot-${o.id}" data-of="t" value="${esc(o.t)}" maxlength="140">
+   <div class="fgrid"><div><label class="flabel" for="oy-${o.id}">By the end of</label><select id="oy-${o.id}" data-of="y">${[2027,2028,2029,2030,2031].map(y=>`<option${y===o.y?' selected':''}>${y}</option>`).join('')}</select></div>
+   <div><label class="flabel" for="ob-${o.id}">Business that gets you there</label><select id="ob-${o.id}" data-of="biz">${opts(o.biz)}</select></div></div>
+   ${lb?`<p class="mono">${esc(lb.a.name||lb.name)}: ${Math.round(allPct(lb)*100)}% onboarded · ${esc(lb.status)}</p>`:''}
+   <p class="flabel">2027 milestones</p>${o.q.map((x,i)=>`<div class="qrow"><input class="tick" type="checkbox" data-oq="${i}" id="oq-${o.id}-${i}" aria-label="Milestone ${i+1} done"${o.qd[i]?' checked':''}><span class="mono">${QDUE[i]}</span><input type="text" data-oqt="${i}" value="${esc(x)}" placeholder="Milestone ${i+1}" aria-label="Milestone ${i+1}, due ${QDUE[i]}"></div>`).join('')}
+   <div class="meter" aria-hidden="true"><i style="width:${outPct(o)*100}%"></i></div>
+   <label class="flabel" for="on-${o.id}">Next step</label><input type="text" id="on-${o.id}" data-of="next" value="${esc(o.next)}" maxlength="160">
+   <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center"><label class="check" style="margin:0"><input type="checkbox" data-odone${o.done?' checked':''}> Outcome reached</label><button class="btn warn sm" type="button" data-odel>Remove</button></div></article>`}).join('')||'<p class="empty">No outcomes yet.</p>';
+ $('#outlist').querySelectorAll('[data-oid]').forEach(card=>{const o=S.out.find(x=>x.id===card.dataset.oid);
+  card.querySelectorAll('[data-of]').forEach(el=>{const f=el.dataset.of;el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{o[f]=f==='y'?+el.value:el.value;delete o.sample;save();if(el.tagName==='SELECT')renderOutcomes();else{renderMiniRoad();$('#road').querySelectorAll('li');}})});
+  card.querySelectorAll('[data-oqt]').forEach(el=>el.oninput=()=>{o.q[+el.dataset.oqt]=el.value;delete o.sample;save()});
+  card.querySelectorAll('[data-oq]').forEach(el=>el.onchange=()=>{o.qd[+el.dataset.oq]=el.checked?1:0;save();card.querySelector('.meter i').style.width=outPct(o)*100+'%'});
+  card.querySelector('[data-odone]').onchange=e=>{o.done=e.target.checked;save();renderOutcomes()};
+  card.querySelector('[data-odel]').onclick=()=>{if(!confirm('Remove this outcome?'))return;S.out=S.out.filter(x=>x!==o);save();renderOutcomes()};
+ });
+ // monthly review
+ const now=new Date(),mk=S.rvMonth||(now.getFullYear()<2027?'2027-01':`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`);
+ const r=S.rv[mk]||{},[ry,rm]=mk.split('-').map(Number),b=B();
+ const inM=b.inv.filter(v=>v.kind==='Invoice'&&v.status==='Paid'&&(v.paid||'').startsWith(mk)).reduce((s,v)=>s+invTotal(v),0),outM=b.exp.filter(e=>e.status==='Paid'&&(e.date||'').startsWith(mk)).reduce((s,e)=>s+num(e.amount),0);
+ const months=[];for(let y=2027;y<=2027;y++)for(let m=1;m<=12;m++)months.push(`${y}-${String(m).padStart(2,'0')}`);if(!months.includes(mk))months.unshift(mk);
+ $('#review').innerHTML=`<div class="month-head"><h2>Monthly business review</h2><select id="rvm" aria-label="Month to review">${months.map(x=>`<option value="${x}"${x===mk?' selected':''}>${MONTHS[+x.slice(5)-1]} ${x.slice(0,4)}</option>`).join('')}</select></div>
+  <p class="muted">Fifteen minutes, once a month, beside your Zlanner review. ${esc(b.a.name||b.name)} took in ${money(inM)} and spent ${money(outM)} in ${MONTHS[rm-1]}.</p>
+  <div class="two">${RVQ.map(([k,l])=>`<div><label class="flabel" for="rv-${k}">${l}</label><textarea id="rv-${k}" data-rv="${k}" rows="2">${esc(r[k]||'')}</textarea></div>`).join('')}</div>`;
+ $('#rvm').onchange=e=>{S.rvMonth=e.target.value;save();renderOutcomes()};
+ $('#review').querySelectorAll('[data-rv]').forEach(el=>el.oninput=()=>{(S.rv[mk]=S.rv[mk]||{})[el.dataset.rv]=el.value;save()});
+}
+$('#addout').onclick=()=>{S.out.push({id:uid(),y:2027,t:'',biz:S.cur,q:['','','',''],qd:[0,0,0,0],next:'',done:false});save();renderOutcomes();const c=[...document.querySelectorAll('.ocard')].pop();c?.querySelector('.ot')?.focus()};
 
 /* ---------- views ---------- */
-const VIEWS=['front','steps','biz','plan','money','year','backup'];
+const VIEWS=['front','outcomes','steps','biz','plan','money','sales','spend','reports','cal','year','backup'];
 function route(){const v=(location.hash||'#front').slice(1);const view=VIEWS.includes(v)?v:'front';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===view));
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(view==='plan')renderPlan();if(view==='year')renderYear();if(view==='biz')renderBiz();if(view==='money')renderMoney();if(view==='steps')renderSteps();if(view==='front')renderFront();
+ if(view==='plan')renderPlan();if(view==='year')renderYear();if(view==='biz')renderBiz();if(view==='money')renderMoney();if(view==='steps')renderSteps();if(view==='front')renderFront();if(view==='outcomes')renderOutcomes();if(view==='sales')renderSales();if(view==='spend')renderSpend();if(view==='reports')renderReports();if(view==='cal')renderCal();
  window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 $('#bizpick').addEventListener('change',e=>{S.cur=e.target.value;save();renderAll()});
@@ -464,7 +832,7 @@ $('#printplan').onclick=()=>window.print();
 $('#bkSave').onclick=()=>{const blob=new Blob([JSON.stringify({app:'busineZz',v:1,saved:new Date().toISOString(),data:S},null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='businezz-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();$('#bkMsg').textContent='Backup downloaded.'};
 $('#bkLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.app!=='busineZz'||!j.data||!Array.isArray(j.data.biz))throw 0;
- if(!confirm('Replace the businesses in this browser with the ones in this backup?'))return;S=j.data;S.biz.forEach(b=>{b.t=b.t||{};b.a=b.a||{};b.score=b.score||{};b.months=b.months||{};b.costs=b.costs||{start:[],month:[]};b.m=b.m||{}});if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;S.step=S.step||0;save();renderAll();$('#bkMsg').textContent='Backup loaded.'}
+ if(!confirm('Replace the businesses in this browser with the ones in this backup?'))return;S=j.data;S.biz.forEach(b=>{b.t=b.t||{};b.a=b.a||{};b.score=b.score||{};b.months=b.months||{};b.costs=b.costs||{start:[],month:[]};b.m=b.m||{};['inv','cust','prod','exp','miles'].forEach(k=>b[k]=b[k]||[]);b.set=b.set||{}});if(!S.biz.find(b=>b.id===S.cur))S.cur=S.biz[0].id;S.step=S.step||0;if(!Array.isArray(S.out))S.out=sampleOutcomes();S.rv=S.rv||{};save();renderAll();$('#bkMsg').textContent='Backup loaded.'}
  catch(err){$('#bkMsg').textContent='That file is not a busineZz backup.'}};r.readAsText(f);e.target.value=''};
 renderPick();route();
 }
