@@ -249,6 +249,10 @@ table.pl tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .review{margin-top:22px}
 .review .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 16px}
 .pulllist{list-style:none;padding:0;margin:8px 0}.pulllist li{padding:6px 0;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:16px;padding:18px;border-top:8px solid var(--c,var(--ink));animation:rise .5s var(--rise) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:6px}
 </style>
 </head>
 <body>
